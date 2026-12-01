@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Lang } from "@/lib/types";
+import type { UiLang } from "@/lib/types";
 
 /**
  * A small pill that suggests the other language for 5 seconds, then fades away. It never redirects.
  *  - Hebrew page, browser with no Hebrew in its languages → "View this page in English?"
  *  - English page, browser whose first language is Hebrew → "לעבור לעברית?"
+ *  - Worldwide page (English / French only): French browser on the English page and the other way round; never Hebrew.
  * Many Israelis run their phone in English but still list Hebrew, so any Hebrew in the list keeps them in Hebrew.
  * Only on the page the visitor lands on: never after moving around the site, and never again for
  * someone who picked a language themselves (any language link they click is remembered).
@@ -19,6 +20,12 @@ const SEEN = "kolot_seen"; // this tab already showed a page of the site
 const WEEK = 7 * 24 * 60 * 60 * 1000;
 const SHOW_MS = 5000;
 
+const WORDS: Record<UiLang, { go: string; close: string; arrow: string }> = {
+  en: { go: "View this page in English", close: "Close", arrow: "→" },
+  he: { go: "לעבור לעברית", close: "סגירה", arrow: "←" },
+  fr: { go: "Voir cette page en français", close: "Fermer", arrow: "→" },
+};
+const isFr = (l: string) => /^fr\b/i.test(l);
 const isHe = (l: string) => /^(he|iw)\b/i.test(l);
 
 /** Worked out once per page load (effects can run twice), then the tab is marked as seen. */
@@ -32,7 +39,7 @@ function landedNow(): boolean {
   return landedCache;
 }
 
-function otherVersion(target: Lang): string {
+function otherVersion(target: UiLang): string {
   const link = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang^="${target}"]`);
   if (link?.href) {
     try {
@@ -45,8 +52,8 @@ function otherVersion(target: Lang): string {
   return target === "en" ? "/en/" : "/";
 }
 
-export default function LangHint({ lang }: { lang: Lang }) {
-  const [target, setTarget] = useState<Lang | null>(null);
+export default function LangHint({ lang }: { lang: UiLang }) {
+  const [target, setTarget] = useState<UiLang | null>(null);
   const [phase, setPhase] = useState<"hidden" | "in" | "out">("hidden");
   const hold = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -77,9 +84,15 @@ export default function LangHint({ lang }: { lang: Lang }) {
       return; // no storage: skip rather than show it on every page
     }
     const langs = navigator.languages?.length ? navigator.languages : [navigator.language || ""];
-    let want: Lang | null = null;
-    if (lang === "he" && !langs.some(isHe)) want = "en";
-    if (lang === "en" && isHe(langs[0] || "")) want = "he";
+    let want: UiLang | null = null;
+    if (/^\/(en|fr)\/international\/?$/.test(location.pathname)) {
+      // this page exists in English and French only
+      if (lang === "en" && isFr(langs[0] || "")) want = "fr";
+      if (lang === "fr" && !langs.some(isFr)) want = "en";
+    } else {
+      if (lang === "he" && !langs.some(isHe)) want = "en";
+      if (lang === "en" && isHe(langs[0] || "")) want = "he";
+    }
     if (!want) return;
 
     const start = setTimeout(() => {
@@ -122,7 +135,7 @@ export default function LangHint({ lang }: { lang: Lang }) {
     <div
       className={`lang-hint lang-hint--${phase}`}
       role="status"
-      dir={target === "en" ? "ltr" : "rtl"}
+      dir={target === "he" ? "rtl" : "ltr"}
       lang={target}
       onMouseEnter={keep}
       onMouseLeave={release}
@@ -131,10 +144,10 @@ export default function LangHint({ lang }: { lang: Lang }) {
       onAnimationEnd={() => phase === "out" && setPhase("hidden")}
     >
       <a href={otherVersion(target)} hrefLang={target}>
-        {target === "en" ? "View this page in English" : "לעבור לעברית"}
-        <span aria-hidden> {target === "en" ? "→" : "←"}</span>
+        {WORDS[target].go}
+        <span aria-hidden> {WORDS[target].arrow}</span>
       </a>
-      <button type="button" aria-label={target === "en" ? "Close" : "סגירה"} onClick={() => setPhase("out")}>
+      <button type="button" aria-label={WORDS[target].close} onClick={() => setPhase("out")}>
         ×
       </button>
     </div>

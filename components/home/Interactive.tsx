@@ -3,9 +3,9 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import YouTubeModal from "@/components/YouTubeModal";
-import type { Lang } from "@/lib/types";
+import type { Lang, UiLang } from "@/lib/types";
 import type { InstaPost } from "@/lib/instagram";
-import { COPY, type Clip } from "./copy";
+import { COPY, shellCopy, type Clip } from "./copy";
 
 /** A carousel card: the quote word for word, and who sent it. */
 export type ReviewCard = { id: string; quote: string; who: string; lang: Lang };
@@ -62,8 +62,8 @@ export function HeaderShell({ children }: { children: ReactNode }) {
  * The panel is rendered next to the header, not inside it: once the page scrolls the header gets a blur,
  * and a blurred parent would shrink a fixed child to the header's own strip.
  */
-export function MobileMenu({ lang }: { lang: Lang }) {
-  const c = COPY[lang];
+export function MobileMenu({ lang }: { lang: UiLang }) {
+  const c = shellCopy(lang);
   const [mounted, setMounted] = useState(false); // in the DOM (not hidden)
   const [open, setOpen] = useState(false); // animated to the open state
   const [host, setHost] = useState<HTMLElement | null>(null);

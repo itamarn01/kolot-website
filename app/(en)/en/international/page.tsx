@@ -1,6 +1,7 @@
-import IntlRoute, { intlMetadata } from "@/components/international/IntlRoute";
+import WorldwidePage from "@/components/worldwide/WorldwidePage";
+import { worldwideMetadata } from "@/components/worldwide/metadata";
 
-export const metadata = intlMetadata("en");
+export const metadata = worldwideMetadata("en");
 export default function Page() {
-  return <IntlRoute lang="en" />;
+  return <WorldwidePage lang="en" />;
 }

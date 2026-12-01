@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import type { Lang } from "@/lib/types";
+import type { UiLang } from "@/lib/types";
 
 export const GTM_ID = "GTM-W5DWRFJ6";
 const KEY = "kolot-consent-v1";
@@ -52,9 +52,21 @@ const T = {
     marketing: "Marketing",
     policyHref: "/en/cookie-policy/",
   },
+  fr: {
+    body: "Ce site utilise des cookies",
+    policy: "Détails",
+    accept: "Accepter",
+    reject: "Nécessaires uniquement",
+    settings: "Réglages",
+    save: "Enregistrer",
+    necessary: "Nécessaires",
+    analytics: "Statistiques",
+    marketing: "Marketing",
+    policyHref: "/en/cookie-policy/",
+  },
 };
 
-export function ConsentProvider({ lang, children }: { lang: Lang; children: ReactNode }) {
+export function ConsentProvider({ lang, children }: { lang: UiLang; children: ReactNode }) {
   const [consent, setConsent] = useState<Consent | null>(null);
   const [ready, setReady] = useState(false);
   const [show, setShow] = useState(false);

@@ -1,0 +1,21 @@
+/* Banner to the Worldwide page on the older pages */
+.ww-teaser {
+  position: relative; display: block; overflow: hidden; margin-top: var(--section-gap);
+  min-height: 360px; color: #fff; isolation: isolate;
+  border-block: 1px solid rgba(247, 193, 30, 0.5);
+}
+.ww-teaser__bg { position: absolute; inset: 0; z-index: -2; background: center 35% / cover no-repeat; transform: scale(1.04); transition: transform 1.6s var(--ease-out); filter: brightness(0.45); }
+.ww-teaser::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.25) 60%, rgba(0,0,0,.6)); }
+.ww-teaser:hover .ww-teaser__bg { transform: scale(1.1); }
+.ww-teaser__inner { display: grid; gap: 14px; align-content: center; min-height: 360px; padding: 40px var(--gutter); max-width: 1200px; }
+.ww-teaser__eyebrow { font-family: var(--font-body); font-weight: 700; font-size: 14px; letter-spacing: 0.4em; color: #f7c11e; }
+.ww-teaser__title { font-family: var(--font-head); font-size: clamp(40px, 5.5vw, 84px); line-height: 1; }
+.ww-teaser__text { font-size: 18px; letter-spacing: 0.08em; color: rgba(255,255,255,.85); }
+.ww-teaser__cta { display: inline-flex; align-items: center; gap: 12px; width: max-content; margin-top: 10px; padding: 14px 28px; border-radius: 999px; background: #f7c11e; color: #000; font-weight: 800; font-size: 17px; transition: transform .4s var(--ease-out), box-shadow .4s; }
+.ww-teaser:hover .ww-teaser__cta { transform: translateY(-3px); box-shadow: 0 16px 36px -14px rgba(247,193,30,.8); }
+.ww-teaser__cta i { font-style: normal; transition: transform .4s var(--ease-out); }
+.ww-teaser:hover .ww-teaser__cta i { transform: translateX(6px); }
+.ww-teaser[dir="rtl"]:hover .ww-teaser__cta i { transform: translateX(-6px) scaleX(-1); }
+.ww-teaser[dir="rtl"] .ww-teaser__cta i { transform: scaleX(-1); }
+@media (max-width: 767px) { .ww-teaser, .ww-teaser__inner { min-height: 300px; } .ww-teaser__text { font-size: 15px; } }
+.ww-teaser[dir="rtl"] .ww-teaser__text, .ww-teaser[dir="rtl"] .ww-teaser__eyebrow { letter-spacing: 0.03em; }

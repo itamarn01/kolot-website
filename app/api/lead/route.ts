@@ -145,10 +145,12 @@ export async function POST(req: Request) {
   const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
   if (limited(ip)) return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
 
-  const lang = body.lang === "en" ? "en" : "he";
+  // the board, the CRM and the confirmation message know Hebrew and English: French leads go through as English, marked in the page label
+  const french = body.lang === "fr";
+  const lang = body.lang === "en" || french ? "en" : "he";
   const source = normalizeSource(body.source) || "website";
   // the source rides along in the page label, so Zooglot's lead note and the band email show it too
-  const page = `${String(body.page || "").slice(0, 200)} · מקור: ${source}`;
+  const page = `${String(body.page || "").slice(0, 200)}${french ? " · 🇫🇷 הפונה דובר/ת צרפתית" : ""} · מקור: ${source}`;
   const raw = (body.fields || {}) as Record<string, unknown>;
   const fields: Record<string, string> = {};
   for (const [k, max] of Object.entries(FIELD_MAX)) {

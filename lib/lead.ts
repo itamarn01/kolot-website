@@ -1,4 +1,4 @@
-import type { Lang } from "./types";
+import type { Lang, UiLang } from "./types";
 
 /**
  * Contact form – same fields as the Zooglot "מזל טוב!!" forms.
@@ -50,21 +50,21 @@ export const EMPTY_LEAD: LeadFields = {
 };
 
 export const RELATION_OPTIONS = [
-  { value: "כלה", he: "כלה", en: "Bride" },
-  { value: "חתן", he: "חתן", en: "Groom" },
-  { value: "הורה", he: "הורה", en: "Parent" },
-  { value: "מפיק/ה", he: "מפיק/ה", en: "Producer" },
-  { value: "אחר", he: "אחר", en: "Other" },
+  { value: "כלה", he: "כלה", en: "Bride", fr: "Mariée" },
+  { value: "חתן", he: "חתן", en: "Groom", fr: "Marié" },
+  { value: "הורה", he: "הורה", en: "Parent", fr: "Parent" },
+  { value: "מפיק/ה", he: "מפיק/ה", en: "Producer", fr: "Production" },
+  { value: "אחר", he: "אחר", en: "Other", fr: "Autre" },
 ];
 
 export const HEAR_OPTIONS = [
-  { value: "Instagram", he: "Instagram", en: "Instagram" },
-  { value: "Facebook", he: "Facebook", en: "Facebook" },
-  { value: "Youtube", he: "YouTube", en: "YouTube" },
-  { value: "ניגנתם אצל חברים", he: "ניגנתם אצל חברים", en: "You played at a friend's event" },
-  { value: "המלצה", he: "המלצה", en: "Recommendation" },
-  { value: "גוגל", he: "גוגל", en: "Google" },
-  { value: "אחר", he: "אחר", en: "Other" },
+  { value: "Instagram", he: "Instagram", en: "Instagram", fr: "Instagram" },
+  { value: "Facebook", he: "Facebook", en: "Facebook", fr: "Facebook" },
+  { value: "Youtube", he: "YouTube", en: "YouTube", fr: "YouTube" },
+  { value: "ניגנתם אצל חברים", he: "ניגנתם אצל חברים", en: "You played at a friend's event", fr: "Chez des amis" },
+  { value: "המלצה", he: "המלצה", en: "Recommendation", fr: "Recommandation" },
+  { value: "גוגל", he: "גוגל", en: "Google", fr: "Google" },
+  { value: "אחר", he: "אחר", en: "Other", fr: "Autre" },
 ];
 
 export const phoneDigits = (s: string) => s.replace(/\D/g, "");
@@ -82,7 +82,7 @@ export const followUp = (relation: string): FollowUp | null =>
 /** the two "what are you celebrating" variants only differ in the example text */
 export const isCelebration = (k: FollowUp | null) => k === "celebration" || k === "celebrationParent";
 
-export const FOLLOW_UP_COPY: Record<Lang, Record<FollowUp, { label: string; placeholder: string }>> = {
+export const FOLLOW_UP_COPY: Record<UiLang, Record<FollowUp, { label: string; placeholder: string }>> = {
   he: {
     groom: { label: "מה שם החתן?", placeholder: "שם החתן" },
     bride: { label: "מה שם הכלה?", placeholder: "שם הכלה" },
@@ -94,6 +94,12 @@ export const FOLLOW_UP_COPY: Record<Lang, Record<FollowUp, { label: string; plac
     bride: { label: "What's the bride's name?", placeholder: "Bride's name" },
     celebration: { label: "What are you celebrating?", placeholder: "Wedding / bar mitzvah / company event" },
     celebrationParent: { label: "What are you celebrating?", placeholder: "Bar mitzvah for... / The wedding of..." },
+  },
+  fr: {
+    groom: { label: "Comment s’appelle le marié ?", placeholder: "Prénom du marié" },
+    bride: { label: "Comment s’appelle la mariée ?", placeholder: "Prénom de la mariée" },
+    celebration: { label: "Que fêtez-vous ?", placeholder: "Mariage / bar-mitsva / événement d’entreprise" },
+    celebrationParent: { label: "Que fêtez-vous ?", placeholder: "La bar-mitsva de... / Le mariage de..." },
   },
 };
 

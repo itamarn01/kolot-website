@@ -6,17 +6,19 @@ import RevealObserver from "./Reveal";
 import SourceTracker from "./SourceTracker";
 import LangHint from "./LangHint";
 import { UI } from "@/lib/site";
-import type { Lang } from "@/lib/types";
+import type { UiLang } from "@/lib/types";
 
-/** Shared <html>/<body> for the Hebrew and English root layouts. */
-export default function RootShell({ lang, children }: { lang: Lang; children: ReactNode }) {
+const HTML_LANG: Record<UiLang, string> = { he: "he-IL", en: "en-US", fr: "fr-FR" };
+
+/** Shared <html>/<body> for the Hebrew, English and French root layouts. */
+export default function RootShell({ lang, children }: { lang: UiLang; children: ReactNode }) {
   return (
     // The original site renders both languages with an RTL page structure; English text blocks set dir="ltr" themselves.
-    <html lang={lang === "he" ? "he-IL" : "en-US"} dir="rtl" className={fontVars}>
+    <html lang={HTML_LANG[lang]} dir="rtl" className={fontVars}>
       {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla's cz-shortcut-listen) add attributes to <body>. */}
       <body id="top" suppressHydrationWarning>
         <a className="skip-link" href="#main">
-          {UI[lang].skip}
+          {lang === "fr" ? "Aller au contenu principal" : UI[lang].skip}
         </a>
         <ConsentProvider lang={lang}>
           {children}

@@ -49,7 +49,7 @@ export const NAV: Record<Lang, NavItem[]> = {
         { label: "להקה לאירועי חברה", href: "/corporate/" },
       ],
     },
-    { label: "בינלאומי ויוקרה", href: "/international/", highlight: true },
+    { label: "בינלאומי ויוקרה", href: "/en/international/", highlight: true },
     { label: "גלריה", href: "/#gallery" },
     { label: "וידאו", href: "/#videos" },
     { label: "TESTIMONIALS", href: "/#testimonials" },

@@ -1,0 +1,322 @@
+{
+  "florence": [
+    {
+      "id": "florence-93c5ea315d",
+      "w": 1120,
+      "h": 1120,
+      "cap": {
+        "en": "The chuppah, Great Synagogue of Florence",
+        "fr": "La houppa, Grande Synagogue de Florence"
+      }
+    },
+    {
+      "id": "florence-baffb8d5f8",
+      "w": 1120,
+      "h": 1120,
+      "cap": {
+        "en": "The gala, Palazzo Borghese",
+        "fr": "Le gala, Palazzo Borghese"
+      }
+    },
+    {
+      "id": "florence-b31c562ff3",
+      "w": 720,
+      "h": 960,
+      "cap": {
+        "en": "KOLOT at the Great Synagogue",
+        "fr": "KOLOT à la Grande Synagogue"
+      },
+      "clip": true,
+      "sound": true
+    },
+    {
+      "id": "florence-4eea6f750d",
+      "w": 1120,
+      "h": 1120,
+      "cap": {
+        "en": "The party, Villa Corsini",
+        "fr": "La fête, Villa Corsini"
+      }
+    },
+    {
+      "id": "florence-0d3f8e6cf3",
+      "w": 720,
+      "h": 960,
+      "cap": {
+        "en": "On stage, Villa Corsini",
+        "fr": "Sur scène, Villa Corsini"
+      },
+      "clip": true,
+      "sound": true
+    },
+    {
+      "id": "florence-d1d158ac42",
+      "w": 720,
+      "h": 960,
+      "cap": {
+        "en": "Party escalated, Villa Corsini",
+        "fr": "La fête monte d’un cran, Villa Corsini"
+      },
+      "clip": true,
+      "sound": true
+    },
+    {
+      "id": "florence-fa171a4a42",
+      "w": 1490,
+      "h": 1120,
+      "cap": {
+        "en": "The Arno by night",
+        "fr": "L’Arno, la nuit"
+      }
+    },
+    {
+      "id": "florence-23af9dcf9f",
+      "w": 1490,
+      "h": 1120,
+      "cap": {
+        "en": "The band, Villa Corsini",
+        "fr": "Le groupe, Villa Corsini"
+      }
+    }
+  ],
+  "new-york": [
+    {
+      "id": "new-york-86f90b2afb",
+      "w": 720,
+      "h": 960,
+      "cap": {
+        "en": "The Waldorf Astoria, Park Avenue",
+        "fr": "Le Waldorf Astoria, Park Avenue"
+      },
+      "clip": true
+    },
+    {
+      "id": "new-york-7f23cc3bce",
+      "w": 720,
+      "h": 960,
+      "cap": {
+        "en": "The ballroom, Waldorf Astoria",
+        "fr": "La salle de bal, Waldorf Astoria"
+      },
+      "clip": true
+    },
+    {
+      "id": "new-york-1740d166f5",
+      "w": 720,
+      "h": 960,
+      "cap": {
+        "en": "The chuppah",
+        "fr": "La houppa"
+      },
+      "clip": true
+    },
+    {
+      "id": "new-york-15f6680f31",
+      "w": 720,
+      "h": 960,
+      "cap": {
+        "en": "Ten li tfilah",
+        "fr": "Ten li tfilah"
+      },
+      "clip": true,
+      "sound": true
+    },
+    {
+      "id": "new-york-0e13503423",
+      "w": 720,
+      "h": 960,
+      "cap": {
+        "en": "Waldorf Astoria New York",
+        "fr": "Waldorf Astoria New York"
+      },
+      "clip": true
+    },
+    {
+      "id": "new-york-2249680616",
+      "w": 720,
+      "h": 960,
+      "cap": {
+        "en": "Horns on stage, Waldorf Astoria",
+        "fr": "Les cuivres sur scène, Waldorf Astoria"
+      },
+      "clip": true,
+      "sound": true
+    },
+    {
+      "id": "new-york-d8a7f76852",
+      "w": 720,
+      "h": 960,
+      "cap": {
+        "en": "From the stage, Waldorf Astoria",
+        "fr": "Depuis la scène, Waldorf Astoria"
+      },
+      "clip": true,
+      "sound": true
+    },
+    {
+      "id": "new-york-842e6c91a7",
+      "w": 720,
+      "h": 960,
+      "cap": {
+        "en": "Party ON, Waldorf Astoria",
+        "fr": "La fête bat son plein, Waldorf Astoria"
+      },
+      "clip": true,
+      "sound": true
+    },
+    {
+      "id": "new-york-c83114510e",
+      "w": 840,
+      "h": 1120,
+      "cap": {
+        "en": "Manhattan",
+        "fr": "Manhattan"
+      }
+    },
+    {
+      "id": "new-york-863499ae45",
+      "w": 1490,
+      "h": 1120,
+      "cap": {
+        "en": "The Band",
+        "fr": "Le groupe"
+      }
+    }
+  ],
+  "california": [
+    {
+      "id": "california-7f39a8feeb",
+      "w": 1241,
+      "h": 1120,
+      "cap": {
+        "en": "The chuppah, Carmel Valley Ranch",
+        "fr": "La houppa, Carmel Valley Ranch"
+      }
+    },
+    {
+      "id": "california-b335cd424d",
+      "w": 1490,
+      "h": 1120,
+      "cap": {
+        "en": "The dance floor",
+        "fr": "La piste"
+      }
+    },
+    {
+      "id": "california-cf1f768417",
+      "w": 720,
+      "h": 1280,
+      "ig": "https://www.instagram.com/p/DRz_Ma5jYuD/",
+      "clip": true,
+      "sound": true,
+      "cap": {
+        "en": "The chuppah set",
+        "fr": "La musique de la houppa"
+      }
+    },
+    {
+      "id": "california-f36b181e03",
+      "w": 720,
+      "h": 1280,
+      "ig": "https://www.instagram.com/p/DSSq1KAjcyq/",
+      "clip": true,
+      "sound": true,
+      "cap": {
+        "en": "The Party",
+        "fr": "La fête"
+      }
+    },
+    {
+      "id": "california-7f5cbe4b97",
+      "w": 1490,
+      "h": 1120,
+      "cap": {
+        "en": "Seen from the stage",
+        "fr": "Vu de la scène"
+      }
+    },
+    {
+      "id": "california-92f547ba35",
+      "w": 720,
+      "h": 960,
+      "cap": {
+        "en": "The party",
+        "fr": "La fête"
+      },
+      "clip": true,
+      "sound": true
+    }
+  ],
+  "france": [
+    {
+      "id": "france-30f5401853",
+      "w": 1125,
+      "h": 846,
+      "cap": {
+        "en": "The brass procession, Château de Voisins",
+        "fr": "La procession de cuivres, Château de Voisins"
+      }
+    },
+    {
+      "id": "france-c39a79c984",
+      "w": 1490,
+      "h": 1120,
+      "cap": {
+        "en": "Château de Voisins, Saint-Hilarion",
+        "fr": "Château de Voisins, Saint-Hilarion"
+      }
+    },
+    {
+      "id": "france-4001336680",
+      "w": 720,
+      "h": 960,
+      "cap": {
+        "en": "The brass procession",
+        "fr": "La procession de cuivres"
+      },
+      "clip": true,
+      "sound": true
+    },
+    {
+      "id": "france-355f325731",
+      "w": 720,
+      "h": 960,
+      "cap": {
+        "en": "On stage, facing the gardens",
+        "fr": "Sur scène, face aux jardins"
+      },
+      "clip": true,
+      "sound": true
+    },
+    {
+      "id": "france-19bccf0938",
+      "w": 720,
+      "h": 960,
+      "cap": {
+        "en": "The ceremony, under the trees",
+        "fr": "La cérémonie, sous les arbres"
+      },
+      "clip": true
+    },
+    {
+      "id": "france-f52c78520f",
+      "w": 1490,
+      "h": 1120,
+      "cap": {
+        "en": "An open stage facing the gardens",
+        "fr": "Une scène ouverte face aux jardins"
+      }
+    },
+    {
+      "id": "france-1ff9136c26",
+      "w": 720,
+      "h": 960,
+      "cap": {
+        "en": "On Stage with Yossi Azulay",
+        "fr": "Sur scène avec Yossi Azulay"
+      },
+      "clip": true,
+      "sound": true
+    }
+  ]
+}

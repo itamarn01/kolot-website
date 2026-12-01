@@ -1,4 +1,6 @@
 export type Lang = "he" | "en";
+/** Interface languages: French exists only for the Worldwide page and the shell around it (header, form, footer). */
+export type UiLang = Lang | "fr";
 export type Brand = "cyan" | "orange" | "yellow";
 
 export type Instrument = { label: string; icon: string | null };

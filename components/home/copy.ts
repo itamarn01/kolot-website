@@ -1,4 +1,4 @@
-import type { Lang } from "@/lib/types";
+import type { Lang, UiLang } from "@/lib/types";
 
 /** All homepage copy, taken from the Figma file "אתר קולות" (Home · Desktop · HE / EN). */
 
@@ -71,7 +71,7 @@ export const LINEUP = [
   },
   {
     thumb: `${M}/lineup-6.webp`,
-    he: { title: "KOLOT Worldwide", tag: "DESTINATION", text: "חתונות יעד ואירועי יוקרה בכל העולם.", href: "/international/" },
+    he: { title: "KOLOT Worldwide", tag: "DESTINATION", text: "חתונות יעד ואירועי יוקרה בכל העולם.", href: "/en/international/" },
     en: { title: "KOLOT Worldwide", tag: "DESTINATION", text: "Destination weddings and luxury events, worldwide.", href: "/en/international/" },
   },
 ];
@@ -173,7 +173,7 @@ export const COPY = {
       { label: "וידאו", href: "/#showreel" },
       { label: "המלצות", href: "/reviews/" },
       { label: "עלינו", href: "/#story" },
-      { label: "Worldwide", href: "/international/" },
+      { label: "Worldwide", href: "/en/international/" },
       { label: "צור קשר", href: "#contact" },
     ],
     langShort: "EN",
@@ -210,7 +210,7 @@ export const COPY = {
     wwTitle: ["החתונה שלכם.", "בכל מקום בעולם."],
     wwText: "חתונות יעד ואירועי יוקרה. אנחנו מגיעים עם הצוות, הסאונד והאנרגיה.",
     wwCta: "לעמוד Worldwide",
-    wwHref: "/international/",
+    wwHref: "/en/international/",
     ctaEyebrow: "LET'S TALK",
     ctaTitle: "הערב שלכם מתחיל כאן.",
     ctaText: "ספרו לנו על האירוע ונחזור אליכם עם הצעה מותאמת.",
@@ -221,7 +221,7 @@ export const COPY = {
       { label: "וידאו", href: "/#showreel" },
       { label: "המלצות", href: "/reviews/" },
       { label: "עלינו", href: "/#story" },
-      { label: "Worldwide", href: "/international/" },
+      { label: "Worldwide", href: "/en/international/" },
       { label: "צור קשר", href: "#contact" },
       { label: "Instagram", href: INSTAGRAM },
       { label: "YouTube", href: YOUTUBE },
@@ -314,3 +314,43 @@ export const COPY = {
 } as const;
 
 export type HomeCopy = (typeof COPY)[Lang];
+
+/** French header, form and footer of the Worldwide page. The rest of the site has no French, so its links stay on the page. */
+const SHELL_FR = {
+  home: "/en/",
+  alt: "/en/international/",
+  nav: [
+    { label: "Événements", href: "#moments" },
+    { label: "Le son", href: "#sound" },
+    { label: "Formations", href: "#lineup" },
+    { label: "Avis", href: "#review" },
+    { label: "Contact", href: "#contact" },
+  ],
+  langShort: "EN",
+  langLabel: "English",
+  headerCta: "Vérifier une date",
+  menu: "Menu",
+  close: "Fermer",
+  ctaEyebrow: "Parlons-en",
+  ctaTitle: "On va où ?",
+  ctaText: "Dites-nous où et quand : nous revenons vers vous avec une proposition sur mesure.",
+  whatsapp: "WhatsApp",
+  available: "Disponibilités",
+  footerNav: [
+    { label: "Événements", href: "#moments" },
+    { label: "Le son", href: "#sound" },
+    { label: "Formations", href: "#lineup" },
+    { label: "Avis", href: "#review" },
+    { label: "Contact", href: "#contact" },
+    { label: "Instagram", href: INSTAGRAM },
+    { label: "YouTube", href: YOUTUBE },
+  ],
+  legal: [
+    { label: "Confidentialité", href: "/en/privacy-policy/" },
+    { label: "Cookies", href: "/en/cookie-policy/" },
+    { label: "Accessibilité", href: "/en/accessibility-statement/" },
+    { label: "Conditions", href: "/en/terms/" },
+  ],
+} as const;
+
+export const shellCopy = (lang: UiLang) => (lang === "fr" ? SHELL_FR : COPY[lang]);

@@ -13,7 +13,7 @@ import { PackagesSummary, AddonsBox, PackagesFooter } from "./sections/Packages"
 import PackagesFull from "./sections/PackagesFull";
 import EnsembleList from "./sections/EnsembleList";
 import SiteFooter from "./SiteFooter";
-import WorldwideTeaser from "./international/WorldwideTeaser";
+import WorldwideTeaser from "./worldwide/WorldwideTeaser";
 import SiteHeader, { LangSwitch } from "./SiteHeader";
 
 export default function PageRenderer({ page }: { page: Page }) {

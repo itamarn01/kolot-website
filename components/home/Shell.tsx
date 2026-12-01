@@ -1,5 +1,5 @@
-import type { Lang } from "@/lib/types";
-import { COPY, WHATSAPP } from "./copy";
+import type { UiLang } from "@/lib/types";
+import { shellCopy, WHATSAPP } from "./copy";
 import AvailabilitySection from "./Funnel";
 import { HeaderShell, InquireButton, MobileMenu } from "./Interactive";
 import { CookieSettingsButton } from "../consent";
@@ -8,9 +8,15 @@ import { CookieSettingsButton } from "../consent";
 
 const M = "/media/home";
 
-/** `alt` = the same page in the other language (defaults to the other homepage). */
-export function SiteHeader({ lang, alt }: { lang: Lang; alt?: string }) {
-  const c = COPY[lang];
+export type LangLink = { href: string; hrefLang: string; short: string; label: string };
+
+/**
+ * `alt` = the same page in the other language (defaults to the other homepage).
+ * `langs` replaces that single link, for pages with other languages (Worldwide).
+ */
+export function SiteHeader({ lang, alt, langs }: { lang: UiLang; alt?: string; langs?: LangLink[] }) {
+  const c = shellCopy(lang);
+  const links: LangLink[] = langs ?? [{ href: alt ?? c.alt, hrefLang: lang === "he" ? "en" : "he", short: c.langShort, label: c.langLabel }];
   return (
     <HeaderShell>
       <div className="kh-header__in kh-wrap">
@@ -30,14 +36,11 @@ export function SiteHeader({ lang, alt }: { lang: Lang; alt?: string }) {
           ))}
         </nav>
         <div className="kh-header__actions">
-          <a
-            className="kh-label kh-muted kh-lang"
-            href={alt ?? c.alt}
-            hrefLang={lang === "he" ? "en" : "he"}
-            aria-label={c.langLabel}
-          >
-            {c.langShort}
-          </a>
+          {links.map((l) => (
+            <a key={l.hrefLang} className="kh-label kh-muted kh-lang" href={l.href} hrefLang={l.hrefLang} aria-label={l.label}>
+              {l.short}
+            </a>
+          ))}
           <InquireButton className="kh-btn kh-btn--primary kh-header__cta" href="#contact">
             {c.headerCta}
           </InquireButton>
@@ -49,14 +52,22 @@ export function SiteHeader({ lang, alt }: { lang: Lang; alt?: string }) {
 }
 
 /** The availability section ("Your evening starts here" + the step-by-step form), then the footer. On every page. */
-export function SiteFooter({ lang }: { lang: Lang }) {
-  const c = COPY[lang];
+export function SiteFooter({
+  lang,
+  cta,
+}: {
+  lang: UiLang;
+  /** the page's own words above the form; `whatsapp` adds the second button */
+  cta?: { eyebrow: string; title: string; text: string; button: string; whatsapp?: boolean };
+}) {
+  const c = shellCopy(lang);
+  const t = cta ?? { eyebrow: c.ctaEyebrow, title: c.ctaTitle, text: c.ctaText, button: c.available };
   return (
     <>
       <section className="kh-cta" id="contact">
         <div className="kh-cta__glow" aria-hidden />
         <div className="kh-cta__beam" aria-hidden />
-        <AvailabilitySection lang={lang} eyebrow={c.ctaEyebrow} title={c.ctaTitle} text={c.ctaText} cta={c.available} />
+        <AvailabilitySection lang={lang} eyebrow={t.eyebrow} title={t.title} text={t.text} cta={t.button} whatsapp={t.whatsapp ? c.whatsapp : undefined} />
       </section>
       <footer className="kh-footer">
         <div className="kh-wrap kh-footer__in">
@@ -86,7 +97,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
                 {l.label}
               </a>
             ))}
-            <CookieSettingsButton label={lang === "he" ? "הגדרות עוגיות" : "Cookie settings"} />
+            <CookieSettingsButton label={lang === "he" ? "הגדרות עוגיות" : lang === "fr" ? "Gérer les cookies" : "Cookie settings"} />
           </div>
           <p className="kh-label kh-footer__tag">TURN IT UP</p>
         </div>
@@ -98,8 +109,8 @@ export function SiteFooter({ lang }: { lang: Lang }) {
 }
 
 /** The round WhatsApp button in the corner (every page in the new design, and /contact). */
-export function WhatsAppFab({ lang }: { lang: Lang }) {
-  const c = COPY[lang];
+export function WhatsAppFab({ lang }: { lang: UiLang }) {
+  const c = shellCopy(lang);
   return (
     <a
       className="kh-wa"

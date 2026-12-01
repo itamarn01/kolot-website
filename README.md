@@ -37,14 +37,14 @@ New: `/accessibility-statement/`, `/privacy-policy/`, `/cookie-policy/`, `/terms
 
 Hebrew URLs are served through rewrites in `next.config.ts` (Next.js can't prerender non-ASCII folder names), so the public addresses are unchanged. Old WP URLs (`/hello-world/`, `/testimonial/*`) redirect.
 
-## KOLOT Worldwide (destination weddings & luxury events)
+## KOLOT Worldwide (events abroad)
 
-`/en/international/` (flagship) and `/international/` – linked from the menu (gold item) and a teaser on both home pages.
+`/en/international/` and `/fr/international/`. English and French only: `/international/` redirects to the English page, and the Hebrew menu links there.
 
-* Texts, destinations, partners: `lib/international.ts`
-* **Videos:** put MP4s in `public/media/international/` and set `video` on each story (and `HERO_VIDEO`) in `lib/international.ts`. Until then each card shows a still and links to the Instagram reel.
-* Leads from this page are tagged "Worldwide" in Zooglot.
-* Animations: GSAP ScrollTrigger (pinned horizontal destinations, count-up stats, timeline, word reveals) – all disabled for "reduce motion" / the accessibility menu.
+* Texts and events: `lib/worldwide.ts`. Page: `components/worldwide/`.
+* Photos and clips: the Drive folder "קולות תוכן סושיאל / Worldwide – אתר" decides what shows (order = number in the file name, caption = file name, options in square brackets; instructions inside the folder). A link to a @kolotband post or reel (.webloc / .url / .txt) counts as a file: it is downloaded through the Instagram API (needs `INSTAGRAM_TOKEN` in `.env.local`). `npm run worldwide` (add `-- --dry` to preview) writes `public/media/worldwide/` and `content/worldwide-media.json`. French captions: `content/worldwide-captions-fr.json`.
+* The hero loop (`hero-*.mp4`) and `og.jpg` are made by hand. `/media` is cached as immutable, so a changed file needs a new name.
+* French exists only here. The header, form, cookie notice and accessibility menu take `UiLang` (`he | en | fr`). French leads reach monday/Zooglot as English, marked in the page label.
 
 ## Contact form (WhatsApp + email via Zooglot)
 

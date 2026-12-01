@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import PlaceInput from "@/components/PlaceInput";
 import { EMPTY_LEAD, FOLLOW_UP_COPY, HEAR_OPTIONS, RELATION_OPTIONS, followUp, isCelebration, toPayloadFields, validPhone, type LeadFields } from "@/lib/lead";
-import type { Lang } from "@/lib/types";
+import type { UiLang } from "@/lib/types";
 import { leadSource } from "@/lib/source";
 import { WHATSAPP } from "./copy";
 import "@/components/lead-form.css";
@@ -21,7 +21,7 @@ type CountdownText = { before: string; after: string; today: string; tomorrow: s
  * "204 days to go": fades in and the number races up to the real count (easing out, about a second).
  * Picking another date runs from the number shown to the new one.
  */
-function Countdown({ days, lang, text }: { days: number; lang: Lang; text: CountdownText }) {
+function Countdown({ days, lang, text }: { days: number; lang: UiLang; text: CountdownText }) {
   const [shown, setShown] = useState(0);
   const [landed, setLanded] = useState(false);
   const shownRef = useRef(0);
@@ -60,7 +60,7 @@ function Countdown({ days, lang, text }: { days: number; lang: Lang; text: Count
     <p className="kf-countdown" aria-live="polite" aria-label={`${text.before} ${days} ${text.after}`}>
       <span className="kf-countdown__word">{text.before}</span>
       <span className={`kf-countdown__num${landed ? " is-landed" : ""}`} aria-hidden="true">
-        {shown.toLocaleString(lang === "he" ? "he-IL" : "en-US")}
+        {shown.toLocaleString(lang === "he" ? "he-IL" : lang === "fr" ? "fr-FR" : "en-US")}
       </span>
       <span className="kf-countdown__word">{text.after}</span>
     </p>
@@ -159,6 +159,47 @@ const T = {
     close: "Close",
     talk: "Rather talk to us directly?",
   },
+  fr: {
+    back: "Retour",
+    next: "Continuer",
+    submit: "Vérifier la disponibilité",
+    stepOf: (a: number, b: number) => `${a} / ${b}`,
+    eyebrows: ["Avant de commencer", "Mazal tov !", "On y est presque", "Une dernière chose"],
+    q: ["Comment vous appelez-vous ?", "Quand et où fait-on la fête ?", "Vous nous en dites un peu plus ?", "Quel est votre numéro de téléphone ?"],
+    name: "Nom complet",
+    relation: "Quel est votre lien avec l’événement ?",
+    optional: "facultatif",
+    friends: "Chez qui ? (par ex. le mariage de Yossi et Dana)",
+    date: "Date de l’événement",
+    noDate: "Nous n’avons pas encore de date",
+    venue: "Où ? (facultatif)",
+    venuePh: "par ex. Saint-Tropez, France",
+    places: "suggestions de lieux",
+    multi: "Plusieurs choix possibles",
+    phone: "Téléphone",
+    wa: "Envoyez-moi une confirmation sur WhatsApp",
+    privacy: "En appuyant sur « Vérifier la disponibilité », vous acceptez que nous vous contactions par téléphone et WhatsApp au sujet de votre demande, selon notre ",
+    privacyLink: "politique de confidentialité (en anglais)",
+    privacyHref: "/en/privacy-policy/",
+    errName: "Dites-nous comment vous appeler",
+    errPhone: "Il nous faut un numéro valide, avec l’indicatif du pays, pour vous rappeler",
+    sending: ["Envoi de vos informations…", "On les transmet au groupe…", "Encore un instant…"],
+    doneEyebrow: "C’est noté",
+    doneTitle: (n: string) => `Merci${n ? " " + n : ""} !`,
+    doneText: "Nous avons bien reçu votre demande. Nous revenons vite vers vous avec nos disponibilités et une proposition sur mesure.",
+    doneWa: "Vous préférez parler maintenant ? WhatsApp",
+    failTitle: "Un problème est survenu",
+    failText: "Vos informations ne sont pas perdues. Envoyez-les-nous sur WhatsApp :",
+    failCta: "Envoyer sur WhatsApp",
+    waPrefill: "Bonjour KOLOT ! Une demande depuis le site :",
+    notesPh: "Par exemple : budget, formation souhaitée, styles de musique, envie d’un DJ...",
+    countdown: { before: "Plus que", after: "jours 🎉", today: "C’est aujourd’hui ! 🎉", tomorrow: "C’est demain ! 🎉" },
+    hear: "Comment nous avez-vous connus ? (facultatif)",
+    referrer: "Qui nous a recommandés ? (pour lui dire merci)",
+    hearOther: "Où ?",
+    close: "Fermer",
+    talk: "Vous préférez nous parler directement ?",
+  },
 };
 
 const STEPS = 4;
@@ -180,14 +221,17 @@ export default function AvailabilitySection({
   text,
   cta,
   startOpen = false,
+  whatsapp,
 }: {
-  lang: Lang;
+  lang: UiLang;
   eyebrow: string;
   title: string;
   text: string;
   cta: string;
   /** skip the intro and open on the first question (the /contact page) */
   startOpen?: boolean;
+  /** label of a second, WhatsApp button next to the main one (none if empty) */
+  whatsapp?: string;
 }) {
   const t = T[lang];
   const [phase, setPhase] = useState<Phase>(startOpen ? "form" : "intro");
@@ -350,6 +394,11 @@ export default function AvailabilitySection({
             <button type="button" className="kh-btn kh-btn--primary" onClick={start}>
               {cta}
             </button>
+            {whatsapp && (
+              <a className="kh-btn kh-btn--outline" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+                {whatsapp}
+              </a>
+            )}
           </div>
         </div>
       )}
@@ -494,7 +543,7 @@ export default function AvailabilitySection({
                   inputMode="tel"
                   autoComplete="tel"
                   dir="ltr"
-                  placeholder={lang === "he" ? "050-0000000" : "+1 212 555 0100"}
+                  placeholder={lang === "he" ? "050-0000000" : lang === "fr" ? "+33 6 12 34 56 78" : "+1 212 555 0100"}
                   aria-label={t.phone}
                   value={f.phone1}
                   onChange={(e) => set("phone1", e.target.value)}

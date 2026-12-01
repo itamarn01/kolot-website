@@ -44,6 +44,10 @@ const nextConfig: NextConfig = {
       { source: "/testimonial/:slug*", destination: "/#testimonials", permanent: true },
       { source: "/en/category/:slug*", destination: "/en/", permanent: true },
       { source: "/wp-admin/:path*", destination: "/", permanent: false },
+      // the Worldwide page is English + French only: the old Hebrew address goes to the English one
+      { source: "/international", destination: "/en/international/", permanent: true },
+      // French exists only for the Worldwide page
+      { source: "/fr", destination: "/fr/international/", permanent: false },
       { source: "/feed", destination: "/", permanent: true },
       // the internal ASCII paths should never be indexed – send them to the real Hebrew URLs
       { source: "/wedding-band-he", destination: encodeURI("/להקה-לחתונה/"), permanent: true },

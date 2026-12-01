@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Lang } from "@/lib/types";
+import type { UiLang } from "@/lib/types";
 import { A11yIcon } from "./icons";
 
 const KEY = "kolot-a11y-v1";
@@ -53,6 +53,27 @@ const T = {
       spacing: "Text spacing",
     },
   },
+  fr: {
+    open: "Menu d’accessibilité",
+    title: "Accessibilité",
+    close: "Fermer",
+    size: "Taille du texte",
+    bigger: "Agrandir le texte",
+    smaller: "Réduire le texte",
+    reset: "Réinitialiser",
+    statement: "Déclaration d’accessibilité (en anglais)",
+    statementHref: "/en/accessibility-statement/",
+    flags: {
+      contrast: "Contraste élevé",
+      grayscale: "Niveaux de gris",
+      links: "Surligner les liens",
+      readable: "Police lisible",
+      "no-motion": "Arrêter les animations",
+      cursor: "Grand curseur",
+      headings: "Surligner les titres",
+      spacing: "Espacement du texte",
+    },
+  },
 };
 
 const ICONS: Record<Flag, string> = {
@@ -72,7 +93,7 @@ function apply(s: State) {
   h.style.setProperty("--a11y-scale", String(s.scale));
 }
 
-export default function AccessibilityWidget({ lang }: { lang: Lang }) {
+export default function AccessibilityWidget({ lang }: { lang: UiLang }) {
   const t = T[lang];
   const [open, setOpen] = useState(false);
   const [s, setS] = useState<State>(DEFAULT);
