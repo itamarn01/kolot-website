@@ -41,8 +41,8 @@ export function reviewAskUrl(r: Pick<Review, "id" | "lang">): string {
 export function reviewAskMessage(r: Pick<Review, "id" | "lang">): string {
   const url = reviewAskUrl(r);
   return r.lang === "en"
-    ? `Hi! Your message after the event really moved the whole band 🙏\nWould you post it on Google too? It helps other couples find us.\nIt's all ready for you, takes 20 seconds:\n${url}`
-    : `היי! ההודעה ששלחתם לנו אחרי האירוע ריגשה את כל הלהקה 🙏\nנשמח מאוד אם תפרסמו אותה גם בגוגל, זה עוזר לזוגות אחרים למצוא אותנו.\nהכנו לכם הכול, זה לוקח 20 שניות:\n${url}`;
+    ? `We'd really love it if you're up for posting this on Google Reviews\n\nIt takes 20 seconds with this link (just paste when Google opens):\n${url}`
+    : `ממש נשמח אם זורם לכם לפרסם את זה בגוגל reviews\n\nזה לוקח 20 שניות בלינק (פשוט לעשות הדבקה כשעוברים לגוגל):\n${url}`;
 }
 
 /** For clients who haven't written anything yet: the short link straight to Google's review form. */
