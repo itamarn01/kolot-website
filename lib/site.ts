@@ -40,7 +40,7 @@ export const NAV: Record<Lang, NavItem[]> = {
     { label: "קצת עלינו", href: "/#about" },
     {
       label: "הרכבים",
-      href: "/#bands",
+      href: "/#lineup",
       children: [
         { label: "להקה לחתונה", href: he("/להקה-לחתונה/") },
         { label: "הרכבי קבלת פנים", href: "/reception/" },
@@ -50,16 +50,16 @@ export const NAV: Record<Lang, NavItem[]> = {
       ],
     },
     { label: "בינלאומי ויוקרה", href: "/en/international/", highlight: true },
-    { label: "גלריה", href: "/#gallery" },
-    { label: "וידאו", href: "/#videos" },
-    { label: "TESTIMONIALS", href: "/#testimonials" },
+    { label: "גלריה", href: "/#reels" },
+    { label: "וידאו", href: "/#showreel" },
+    { label: "TESTIMONIALS", href: "/#reviews" },
     { label: "צור קשר", href: "#contact-us" },
   ],
   en: [
     { label: "About Us", href: "/en/#about" },
     {
       label: "Our Bands",
-      href: "/en/#bands",
+      href: "/en/#lineup",
       children: [
         { label: "Wedding Band", href: "/en/wedding-band/" },
         { label: "Reception Bands", href: "/en/reception-2/" },
@@ -69,9 +69,9 @@ export const NAV: Record<Lang, NavItem[]> = {
       ],
     },
     { label: "Worldwide & Luxury", href: "/en/international/", highlight: true },
-    { label: "Gallery", href: "/en/#gallery" },
-    { label: "Videos", href: "/en/#videos" },
-    { label: "Testimonials", href: "/en/#testimonials" },
+    { label: "Gallery", href: "/en/#reels" },
+    { label: "Videos", href: "/en/#showreel" },
+    { label: "Testimonials", href: "/en/#reviews" },
     { label: "Contact Us", href: "#contact-us" },
   ],
 };

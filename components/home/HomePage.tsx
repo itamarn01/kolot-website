@@ -96,7 +96,7 @@ export default async function HomePage({ lang }: { lang: Lang }) {
         </section>
 
         {/* ------------------------------------------------------- reviews */}
-        <section className="kh-sec kh-reviews-sec" aria-label={c.reviewsEyebrow}>
+        <section className="kh-sec kh-reviews-sec" id="reviews" aria-label={c.reviewsEyebrow}>
           <div className="kh-wrap">
             <Eyebrow>{c.reviewsEyebrow}</Eyebrow>
           </div>
@@ -170,7 +170,7 @@ export default async function HomePage({ lang }: { lang: Lang }) {
         </section>
 
         {/* --------------------------------------------------------- reels */}
-        <section className="kh-sec kh-reels">
+        <section className="kh-sec kh-reels" id="reels">
           <div className="kh-wrap">
             <div className="kh-reels__head">
               <div>

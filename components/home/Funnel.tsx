@@ -262,10 +262,11 @@ export default function AvailabilitySection({
         startedAt.current = saved.startedAt || Date.now();
         setPhase("form");
         if (sessionStorage.getItem(JUMP_KEY)) {
-          sessionStorage.removeItem(JUMP_KEY);
           requestAnimationFrame(() => rootRef.current?.scrollIntoView({ block: "start" }));
         }
       }
+      // one-shot: never leave it behind for a later page (it would pull that page down to the form)
+      sessionStorage.removeItem(JUMP_KEY);
     } catch {}
     setReady(true);
   }, [startOpen]);
@@ -294,10 +295,14 @@ export default function AvailabilitySection({
     return () => document.removeEventListener("click", onClick, true);
   }, [phase]);
 
-  // Focus the new question so keyboard and screen-reader users land on it.
+  // Focus the new question so keyboard and screen-reader users land on it – only after the visitor moved
+  // through the form themselves. A form restored on page load must not take focus: focusing it (or an
+  // autoFocus field) makes the browser scroll down to the form, over the section a menu link asked for.
+  const userMoved = useRef(false);
   useEffect(() => {
-    if (phase === "intro") return;
-    headRef.current?.focus({ preventScroll: true });
+    if (phase === "intro" || !userMoved.current) return;
+    const q = rootRef.current?.querySelector<HTMLElement>(".kf-q input:not([type=checkbox]), .kf-q textarea");
+    (q ?? headRef.current)?.focus({ preventScroll: true });
   }, [phase, step]);
 
   // Rotate the "sending" messages.
@@ -308,6 +313,7 @@ export default function AvailabilitySection({
   }, [phase]);
 
   const start = () => {
+    userMoved.current = true;
     startedAt.current = Date.now();
     setPhase("form");
     setStep(0);
@@ -315,6 +321,7 @@ export default function AvailabilitySection({
   };
 
   const go = (to: number) => {
+    userMoved.current = true;
     setErr(null);
     setDir(to > step ? 1 : -1);
     setStep(to);
@@ -455,7 +462,6 @@ export default function AvailabilitySection({
                   aria-label={t.name}
                   value={f.contact_name}
                   onChange={(e) => set("contact_name", e.target.value)}
-                  autoFocus
                 />
                 <fieldset className="kf-chips kf-chips--row">
                   <legend>{t.relation}</legend>
@@ -530,7 +536,6 @@ export default function AvailabilitySection({
                 aria-label={t.q[2]}
                 value={f.notes}
                 onChange={(e) => set("notes", e.target.value)}
-                autoFocus
               />
             )}
 
@@ -547,7 +552,6 @@ export default function AvailabilitySection({
                   aria-label={t.phone}
                   value={f.phone1}
                   onChange={(e) => set("phone1", e.target.value)}
-                  autoFocus
                 />
                 <label className="kf-check">
                   <input type="checkbox" checked={f.whatsapp_consent} onChange={(e) => set("whatsapp_consent", e.target.checked)} />
@@ -625,7 +629,7 @@ export default function AvailabilitySection({
             <a className="kh-btn kh-btn--primary" href={waLink()} target="_blank" rel="noopener noreferrer">
               {t.failCta}
             </a>
-            <button type="button" className="kh-btn kh-btn--outline" onClick={() => setPhase("form")}>
+            <button type="button" className="kh-btn kh-btn--outline" onClick={() => ((userMoved.current = true), setPhase("form"))}>
               {t.back}
             </button>
           </div>
