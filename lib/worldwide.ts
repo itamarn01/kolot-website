@@ -204,10 +204,10 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
   en: {
     metaTitle: "KOLOT Worldwide | Live band for destination weddings and events",
     metaDesc:
-      "The full KOLOT experience, anywhere in the world. Live band, singers, horns and DJ for weddings and events abroad: Florence, New York, California, France and your city.",
+      "The full KOLOT experience, anywhere in the world. Israeli live band and DJ for weddings and events abroad: Florence, New York, California, France and your city.",
     eyebrow: "KOLOT WORLDWIDE",
     h1: [["The full KOLOT", "experience."], ["Anywhere", "in the world."]],
-    sub: "Live band, singers, horns and DJ. For weddings and events anywhere in the world.",
+    sub: "Israeli live band and DJ. For weddings and events anywhere in the world.",
     plan: "Plan your event",
     watch: "Watch the moments",
     tourEyebrow: "KOLOT ON TOUR",
@@ -248,10 +248,10 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
   fr: {
     metaTitle: "KOLOT Worldwide | Groupe live pour mariages et événements à l’étranger",
     metaDesc:
-      "Toute l’expérience KOLOT, partout dans le monde. Groupe live, chanteurs, cuivres et DJ pour vos mariages et événements : Florence, New York, Californie, France et chez vous.",
+      "Toute l’expérience KOLOT, partout dans le monde. Groupe live israélien et DJ pour vos mariages et événements : Florence, New York, Californie, France et chez vous.",
     eyebrow: "KOLOT WORLDWIDE",
     h1: [["Toute l’expérience", "KOLOT."], ["Partout", "dans le monde."]],
-    sub: "Groupe live, chanteurs, cuivres et DJ. Pour vos mariages et événements, partout dans le monde.",
+    sub: "Groupe live israélien et DJ. Pour vos mariages et événements, partout dans le monde.",
     plan: "Votre projet",
     watch: "Voir les moments",
     tourEyebrow: "KOLOT ON TOUR",
