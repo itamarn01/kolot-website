@@ -19,6 +19,9 @@
 .ww-hero__eyebrow { animation: kh-rise 1.2s var(--k-ease) both; }
 .ww-h1 { font-family: var(--k-display); font-size: min(13.4vw, 194px); line-height: 0.86; margin-block-start: 26px; animation: kh-rise 1.2s 0.15s var(--k-ease) both; }
 .ww-h1__line { display: block; white-space: nowrap; }
+/* the first line is the longest: sized so it fits between the page margins */
+.ww-h1--en { font-size: min(12.6vw, 182px); }
+.ww-h1--fr { font-size: min(10.8vw, 156px); }
 .ww-h1__brand { white-space: nowrap; }
 .ww-h1__logo { display: inline-block !important; width: auto; height: 0.92em; margin-inline: 0.03em 0.02em; vertical-align: -0.015em; }
 .ww-hero .kh-hero__sub { margin-block-start: 28px; max-width: 860px; text-wrap: balance; }
@@ -245,7 +248,7 @@
   .ww-row__peek { display: none; }
 }
 @media (max-width: 767px) {
-  .ww-h1--en { font-size: 26vw; }
+  .ww-h1--en { font-size: 24.5vw; }
   .ww-h1--fr { font-size: 20vw; line-height: 0.96; }
   .ww-h1__line > span { display: block; }
   .ww-hero .kh-hero__ctas .kh-btn { width: 100%; }

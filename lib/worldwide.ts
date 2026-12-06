@@ -236,7 +236,7 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
     metaDesc:
       "Israeli live band & DJ for Jewish weddings and bar mitzvahs worldwide: Italy, France, New York, California & beyond. From the chuppah to the last hora.",
     eyebrow: "KOLOT WORLDWIDE",
-    h1: [["The best", "wedding band,"], ["Anywhere", "in the world."]],
+    h1: [["The best Jewish", "wedding band,"], ["Anywhere", "in the world."]],
     sub: "Live band & DJ for Jewish weddings and bar mitzvahs in New York, Italy, France and beyond. We fly in, work with your planner and local sound team, and bring the ruach.",
     stat: "1,300+ weddings",
     heroAlt: "KOLOT live band performing at a Jewish destination wedding",
@@ -265,7 +265,7 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
     lineTitle: "A line-up built around you.",
     lineH2: "Wedding band line-ups: 5 to 7 musicians + DJ",
     lineText: "Live music at every stage: reception, ceremony, dinner and dancing.",
-    price: "Packages from ₪15,000 (ILS), about US$4,500 / €4,200. Final price depends on the line-up and extras.",
+    price: "Packages from ₪15,000 (ILS), about US$4,500 / €4,200, plus travel and accommodation. Final price depends on the line-up and extras.",
     musicians: "musicians",
     bands: [
       { n: 5, players: ["Singer", "Drums", "Bass", "Keyboard", "Sax"] },
@@ -311,7 +311,7 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
       },
       {
         q: "How much does KOLOT cost?",
-        a: "Packages start from 15,000 NIS (ILS), about US$4,500 / €4,200. The final price depends on the line-up and extras you choose. Send us your location and date for a tailored proposal.",
+        a: "Packages start from 15,000 NIS (ILS), about US$4,500 / €4,200, plus travel and accommodation. The final price depends on the line-up and extras you choose. Send us your location and date for a tailored proposal.",
       },
       {
         q: "How do we check availability?",
@@ -332,7 +332,7 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
     metaDesc:
       "Groupe live israélien et DJ pour mariages juifs et bar mitsva partout dans le monde : Italie, France, New York, Californie et ailleurs. De la houppa à la dernière hora.",
     eyebrow: "KOLOT WORLDWIDE",
-    h1: [["Le meilleur groupe", "de mariage,"], ["Partout", "dans le monde."]],
+    h1: [["Le meilleur groupe", "de mariage juif,"], ["Partout", "dans le monde."]],
     sub: "Groupe live et DJ pour mariages juifs et bar mitsva à New York, en Italie, en France et ailleurs. Nous venons sur place, travaillons avec votre organisateur et l’équipe son locale, et apportons la ruach.",
     stat: "Plus de 1 300 mariages",
     heroAlt: "KOLOT, groupe live, en concert lors d’un mariage juif à l’étranger",
@@ -363,7 +363,7 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
     lineTitle: "Une formation sur mesure.",
     lineH2: "Groupe de mariage : de 5 à 7 musiciens + DJ",
     lineText: "De la musique live à chaque étape : accueil, cérémonie, dîner et danse.",
-    price: "Formules à partir de 15 000 ₪ (ILS), soit environ 4 200 € / 4 500 US$. Le prix final dépend de la formation et des options.",
+    price: "Formules à partir de 15 000 ₪ (ILS), soit environ 4 200 € / 4 500 US$, hors voyage et hébergement. Le prix final dépend de la formation et des options.",
     musicians: "musiciens",
     bands: [
       { n: 5, players: ["Chanteur", "Batterie", "Basse", "Clavier", "Saxophone"] },
@@ -409,7 +409,7 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
       },
       {
         q: "Combien coûte KOLOT ?",
-        a: "Nos formules commencent à 15 000 NIS (ILS), soit environ 4 200 € / 4 500 US$. Le prix final dépend de la formation et des options choisies. Envoyez-nous le lieu et la date pour une proposition sur mesure.",
+        a: "Nos formules commencent à 15 000 NIS (ILS), soit environ 4 200 € / 4 500 US$, hors voyage et hébergement. Le prix final dépend de la formation et des options choisies. Envoyez-nous le lieu et la date pour une proposition sur mesure.",
       },
       {
         q: "Comment vérifier vos disponibilités ?",
