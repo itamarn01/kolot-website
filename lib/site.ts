@@ -1,6 +1,6 @@
 import type { Lang } from "./types";
 
-export const SITE_URL = "https://kolotband.co.il";
+export const SITE_URL = "https://www.kolotband.co.il";
 
 /** KOLOT on Google ("להקת קולות"). The write-review link opens the review form straight away (sign-in needed). */
 export const GOOGLE_PLACE_ID = "ChIJOWWWtzy7HRUR8_F-uRHL5Go";
