@@ -234,7 +234,7 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
   en: {
     metaTitle: "Israeli Jewish Wedding Band for Destination Weddings | KOLOT",
     metaDesc:
-      "Israeli live band & DJ for Jewish weddings and bar mitzvahs worldwide: Italy, France, New York, California & beyond. From the chuppah to the last hora.",
+      "Israeli live band & DJ for Jewish weddings and bar mitzvahs worldwide: Italy, France, New York, California & beyond. From the chuppah to the last dance.",
     eyebrow: "KOLOT WORLDWIDE",
     h1: [["The best Jewish", "wedding band"], ["Anywhere", "in the world."]],
     sub: "Live band & DJ bringing genuine Israeli simcha to weddings and bar & bat mitzvahs all over the globe.",
@@ -275,7 +275,7 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
     addTitle: "And you can add",
     adds: ["Local brass & percussion", "String quartet", "After party with the KOLOT DJ"],
     repEyebrow: "REPERTOIRE",
-    repTitle: "From the chuppah to the last hora.",
+    repTitle: "From the chuppah to the last dance.",
     repH2: "Jewish wedding music, the Israeli way",
     repText: "One band for the whole day, from the kallah’s chair and the chuppah to the hora, Israeli and Mizrahi hits, Hasidic sets and a full international party.",
     repItems: [
@@ -330,7 +330,7 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
   fr: {
     metaTitle: "Groupe de mariage juif israélien pour mariages à l’étranger | KOLOT",
     metaDesc:
-      "Groupe live israélien et DJ pour mariages juifs et bar mitsva partout dans le monde : Italie, France, New York, Californie et ailleurs. De la houppa à la dernière hora.",
+      "Groupe live israélien et DJ pour mariages juifs et bar mitsva partout dans le monde : Italie, France, New York, Californie et ailleurs. De la houppa à la dernière danse.",
     eyebrow: "KOLOT WORLDWIDE",
     h1: [["Le meilleur groupe", "de mariage juif"], ["Partout", "dans le monde."]],
     sub: "Groupe live et DJ : une vraie simha israélienne pour vos mariages, bar et bat mitsva, partout dans le monde.",
@@ -373,7 +373,7 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
     addTitle: "Et vous pouvez ajouter",
     adds: ["Cuivres et percussions locaux", "Quatuor à cordes", "After party avec le DJ de KOLOT"],
     repEyebrow: "Répertoire",
-    repTitle: "De la houppa à la dernière hora.",
+    repTitle: "De la houppa à la dernière danse.",
     repH2: "La musique de mariage juif, à l’israélienne",
     repText: "Un seul groupe pour toute la journée, du kissé kala et de la houppa à la hora, des tubes israéliens et orientaux aux sets hassidiques et à une vraie party internationale.",
     repItems: [
