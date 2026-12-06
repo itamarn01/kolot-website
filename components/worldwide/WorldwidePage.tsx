@@ -188,7 +188,6 @@ export default function WorldwidePage({ lang }: { lang: WwLang }) {
                 <li key={a}>{a}</li>
               ))}
             </ul>
-            <p className="kh-body ww-soft ww-price">{c.price}</p>
           </div>
         </section>
 

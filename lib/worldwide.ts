@@ -204,7 +204,6 @@ export type WwCopy = {
   lineTitle: string;
   lineH2: string;
   lineText: string;
-  price: string;
   musicians: string;
   bands: { n: number; players: string[] }[];
   addTitle: string;
@@ -265,15 +264,14 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
     lineTitle: "A line-up built around you.",
     lineH2: "Wedding band line-ups: 5 to 7 musicians + DJ",
     lineText: "Live music at every stage: reception, ceremony, dinner and dancing.",
-    price: "Packages from ₪15,000 (ILS), about US$4,500 / €4,200, plus travel and accommodation. Final price depends on the line-up and extras.",
     musicians: "musicians",
     bands: [
       { n: 5, players: ["Singer", "Drums", "Bass", "Keyboard", "Sax"] },
       { n: 6, players: ["Singer", "Drums", "Bass", "Keyboard", "Sax", "+ Guitars"] },
       { n: 7, players: ["Singer", "Drums", "Bass", "Keyboard", "Sax", "Guitars", "+ Second singer"] },
     ],
-    addTitle: "And you can add",
-    adds: ["Local brass & percussion", "String quartet", "After party with the KOLOT DJ"],
+    addTitle: "And you can add, for example",
+    adds: ["Trumpet", "Saxophone", "Trombone", "Percussion", "String Quartet", "Jazz Trio", "Harp & Violin", "After Party with the KOLOT DJ"],
     repEyebrow: "REPERTOIRE",
     repTitle: "From the chuppah to the last dance.",
     repH2: "Getting everyone on their feet, the Israeli way",
@@ -295,7 +293,7 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
     faq: [
       {
         q: "Do you perform at Jewish weddings outside Israel?",
-        a: "Yes. KOLOT performs at Jewish weddings and events worldwide, including Italy, France, New York and California.",
+        a: "Yes. KOLOT performs at Jewish weddings and events worldwide.",
       },
       {
         q: "What music do you play?",
@@ -307,11 +305,7 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
       },
       {
         q: "What line-ups are available?",
-        a: "Line-ups of 5 to 7 musicians: singer, drums, bass, keys and sax, with guitar and a second singer in larger line-ups. Optional extras include local brass and percussion, a string quartet and a KOLOT DJ after-party.",
-      },
-      {
-        q: "How much does KOLOT cost?",
-        a: "Packages start from 15,000 NIS (ILS), about US$4,500 / €4,200, plus travel and accommodation. The final price depends on the line-up and extras you choose. Send us your location and date for a tailored proposal.",
+        a: "Line-ups of 5 to 7 musicians: singer, drums, bass, keys and sax, with guitar and a second singer in larger line-ups. You can add, for example, trumpet, trombone, percussion, a string quartet, a jazz trio, harp and violin, or an after party with the KOLOT DJ, and we’re happy to put together whatever you have in mind.",
       },
       {
         q: "How do we check availability?",
@@ -363,15 +357,14 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
     lineTitle: "Une formation sur mesure.",
     lineH2: "Groupe de mariage : de 5 à 7 musiciens + DJ",
     lineText: "De la musique live à chaque étape : accueil, cérémonie, dîner et danse.",
-    price: "Formules à partir de 15 000 ₪ (ILS), soit environ 4 200 € / 4 500 US$, hors voyage et hébergement. Le prix final dépend de la formation et des options.",
     musicians: "musiciens",
     bands: [
       { n: 5, players: ["Chanteur", "Batterie", "Basse", "Clavier", "Saxophone"] },
       { n: 6, players: ["Chanteur", "Batterie", "Basse", "Clavier", "Saxophone", "+ Guitares"] },
       { n: 7, players: ["Chanteur", "Batterie", "Basse", "Clavier", "Saxophone", "Guitares", "+ Deuxième chanteur"] },
     ],
-    addTitle: "Et vous pouvez ajouter",
-    adds: ["Cuivres et percussions locaux", "Quatuor à cordes", "After party avec le DJ de KOLOT"],
+    addTitle: "Et vous pouvez ajouter, par exemple",
+    adds: ["Trompette", "Saxophone", "Trombone", "Percussions", "Quatuor à cordes", "Trio jazz", "Harpe et violon", "After party avec le DJ de KOLOT"],
     repEyebrow: "Répertoire",
     repTitle: "De la houppa à la dernière danse.",
     repH2: "Tout le monde debout, à l’israélienne",
@@ -393,7 +386,7 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
     faq: [
       {
         q: "Jouez-vous lors de mariages juifs hors d’Israël ?",
-        a: "Oui. KOLOT se produit lors de mariages et d’événements juifs dans le monde entier, notamment en Italie, en France, à New York et en Californie.",
+        a: "Oui. KOLOT se produit lors de mariages et d’événements juifs dans le monde entier.",
       },
       {
         q: "Quelle musique jouez-vous ?",
@@ -405,11 +398,7 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
       },
       {
         q: "Quelles formations proposez-vous ?",
-        a: "Des formations de 5 à 7 musiciens : chanteur, batterie, basse, clavier et saxophone, avec guitare et un deuxième chanteur dans les plus grandes formations. En option : cuivres et percussions locaux, quatuor à cordes et after party avec le DJ de KOLOT.",
-      },
-      {
-        q: "Combien coûte KOLOT ?",
-        a: "Nos formules commencent à 15 000 NIS (ILS), soit environ 4 200 € / 4 500 US$, hors voyage et hébergement. Le prix final dépend de la formation et des options choisies. Envoyez-nous le lieu et la date pour une proposition sur mesure.",
+        a: "Des formations de 5 à 7 musiciens : chanteur, batterie, basse, clavier et saxophone, avec guitare et un deuxième chanteur dans les plus grandes formations. Vous pouvez ajouter par exemple trompette, trombone, percussions, quatuor à cordes, trio jazz, harpe et violon, ou une after party avec le DJ de KOLOT, et nous sommes heureux de construire avec vous ce que vous imaginez.",
       },
       {
         q: "Comment vérifier vos disponibilités ?",
