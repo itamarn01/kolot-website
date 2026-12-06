@@ -17,10 +17,9 @@ const reduced = () =>
 
 /* ------------------------------------------------------------ one slide */
 
-/** "Jewish wedding, Florence": added to every photo's description so it says where it was taken. */
+/** "Jewish wedding, Florence": added to every photo's description (not shown) so it says what and where. */
 function placeOf(ev: WwEvent, lang: WwLang) {
-  const kind = lang === "fr" ? ev.kind.fr.charAt(0).toLowerCase() + ev.kind.fr.slice(1) : ev.kind.en;
-  return `${kind}, ${ev.city[lang]}`;
+  return `${lang === "fr" ? "mariage juif" : "Jewish wedding"}, ${ev.city[lang]}`;
 }
 
 function SlideView({ s, lang, live, onLive, open, place }: { s: Slide; lang: WwLang; live: boolean; onLive: (on: boolean) => void; open: boolean; place: string }) {

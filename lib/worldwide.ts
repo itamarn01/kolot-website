@@ -30,7 +30,7 @@ export type WwEvent = {
   key: string;
   city: T2;
   country: T2;
-  /** what it was ("Jewish wedding"), shown with the country and part of the row's heading */
+  /** what it was ("Destination wedding"), shown with the country and part of the row's heading */
   kind: T2;
   /** first names only */
   couple: string;
@@ -44,15 +44,15 @@ const same = (s: string): T2 => ({ en: s, fr: s });
 const WITH = { en: "With", fr: "Avec" };
 const VENUE = { en: "Venue", fr: "Lieu" };
 const PRODUCTION = same("Production");
-const JEWISH_WEDDING = { en: "Jewish wedding", fr: "Mariage juif" };
-const JEWISH_DESTINATION_WEDDING = { en: "Jewish destination wedding", fr: "Mariage juif à l’étranger" };
+const WEDDING = { en: "Wedding", fr: "Mariage" };
+const DESTINATION_WEDDING = { en: "Destination wedding", fr: "Mariage à l’étranger" };
 
 export const EVENTS: WwEvent[] = [
   {
     key: "florence",
     city: same("Florence"),
     country: { en: "Italy", fr: "Italie" },
-    kind: JEWISH_WEDDING,
+    kind: WEDDING,
     couple: "Robert & Ellie",
     lead: {
       en: "Robert and Ellie came from Los Angeles to get married in Florence, among the palaces and views of old Italy.",
@@ -81,7 +81,7 @@ export const EVENTS: WwEvent[] = [
     key: "new-york",
     city: same("New York"),
     country: { en: "USA", fr: "États-Unis" },
-    kind: JEWISH_WEDDING,
+    kind: WEDDING,
     couple: "Brooke & Isaac",
     lead: {
       en: "Brooke and Isaac, a wonderful couple from New York, got married at the Waldorf Astoria, right in the center of the world.",
@@ -107,7 +107,7 @@ export const EVENTS: WwEvent[] = [
     key: "california",
     city: { en: "California", fr: "Californie" },
     country: { en: "USA", fr: "États-Unis" },
-    kind: JEWISH_DESTINATION_WEDDING,
+    kind: DESTINATION_WEDDING,
     couple: "Danielle & Matthew",
     lead: {
       en: "Danielle and Matthew from New York wanted the ultimate KOLOT experience: a dream destination wedding at Carmel Valley Ranch.",
@@ -134,7 +134,7 @@ export const EVENTS: WwEvent[] = [
     key: "france",
     city: same("France"),
     country: same("France"),
-    kind: JEWISH_DESTINATION_WEDDING,
+    kind: DESTINATION_WEDDING,
     couple: "Marc & Frederique",
     lead: {
       en: "Marc and Frederique, a stunning couple from New York, chose Château de Voisins in Saint-Hilarion for a spectacular destination wedding.",
