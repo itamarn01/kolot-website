@@ -77,7 +77,7 @@ export const LINEUP = [
 ];
 
 export const BENEFITS = [
-  { icon: "award", he: ["15 שנות ניסיון", "מעל 1000 חתונות ואירועים. יודעים לקרוא כל רחבה."], en: ["15 years of experience", "1000+ weddings and events. We know how to read every dance floor."] },
+  { icon: "award", he: ["15 שנות ניסיון", "מעל 1300 חתונות ואירועים. יודעים לקרוא כל רחבה."], en: ["15 years of experience", "1300+ weddings and events. We know how to read every dance floor."] },
   { icon: "mic", he: ["הנגנים הטובים בארץ", "זמרים, נגנים וכלי נשיפה מהשורה הראשונה בישראל."], en: ["Israel's finest musicians", "Top-tier vocalists, musicians and horn players."] },
   { icon: "globe", he: ["אירועים בכל העולם", "מאירופה ועד ארה״ב. מגיעים עם הצוות, הסאונד והאנרגיה."], en: ["Events worldwide", "From Europe to the US. We arrive with the crew, the sound and the energy."] },
   { icon: "hand", he: ["ההפקות הגדולות בישראל", "עובדים יד ביד עם חברות ההפקה המובילות בישראל."], en: ["Israel's biggest productions", "We work hand in hand with Israel's leading production companies."] },
@@ -187,7 +187,7 @@ export const COPY = {
     subMobile: "סטנדרט מוסיקה בינלאומי לחתונות ואירועים. להקה, הרכבי קבלת פנים ודיג׳ייז.",
     watch: "צפו בשואוריל",
     check: "בדיקת זמינות לתאריך",
-    meta: ["15 שנה על הבמה", "1000+ חתונות ואירועים", "ישראל וחו״ל"],
+    meta: ["15 שנה על הבמה", "1300+ חתונות ואירועים", "ישראל וחו״ל"],
     reviewsEyebrow: "WHAT COUPLES SAY",
     allReviews: "לכל ההמלצות",
     reviewsTitle: "מה אומרים עלינו...",
@@ -260,7 +260,7 @@ export const COPY = {
     subMobile: "An international standard of live music for weddings and events.",
     watch: "Watch the showreel",
     check: "Check availability",
-    meta: ["15 years on stage", "1000+ weddings & events", "Israel & abroad"],
+    meta: ["15 years on stage", "1300+ weddings & events", "Israel & abroad"],
     reviewsEyebrow: "WHAT COUPLES SAY",
     allReviews: "All reviews",
     reviewsTitle: "What people say about us...",
