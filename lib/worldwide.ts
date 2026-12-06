@@ -301,7 +301,7 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
       },
       {
         q: "Do you bring your own sound system?",
-        a: "We travel light and work with local sound and production teams, and provide run-of-show and coordination support for planners and producers.",
+        a: "We travel light, work with local sound and production teams, and coordinate the event timeline with your planner.",
       },
       {
         q: "What line-ups are available?",
@@ -394,7 +394,7 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
       },
       {
         q: "Apportez-vous votre propre sonorisation ?",
-        a: "Nous voyageons léger et travaillons avec les équipes son et production sur place. Nous fournissons aussi le déroulé et la coordination pour les organisateurs et les producteurs.",
+        a: "Nous voyageons léger, travaillons avec les équipes son et production sur place, et coordonnons le déroulé de l’événement avec votre organisateur.",
       },
       {
         q: "Quelles formations proposez-vous ?",
