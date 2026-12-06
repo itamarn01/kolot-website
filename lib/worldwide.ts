@@ -236,7 +236,7 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
     metaDesc:
       "Israeli live band & DJ for Jewish weddings and bar mitzvahs worldwide: Italy, France, New York, California & beyond. From the chuppah to the last hora.",
     eyebrow: "KOLOT WORLDWIDE",
-    h1: [["The best Jewish", "wedding band,"], ["Anywhere", "in the world."]],
+    h1: [["The best Jewish", "wedding band"], ["Anywhere", "in the world."]],
     sub: "Live band & DJ for Jewish weddings and bar mitzvahs in New York, Italy, France and beyond. We fly in, work with your planner and local sound team, and bring the ruach.",
     stat: "1,300+ weddings",
     heroAlt: "KOLOT live band performing at a Jewish destination wedding",
@@ -332,7 +332,7 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
     metaDesc:
       "Groupe live israélien et DJ pour mariages juifs et bar mitsva partout dans le monde : Italie, France, New York, Californie et ailleurs. De la houppa à la dernière hora.",
     eyebrow: "KOLOT WORLDWIDE",
-    h1: [["Le meilleur groupe", "de mariage juif,"], ["Partout", "dans le monde."]],
+    h1: [["Le meilleur groupe", "de mariage juif"], ["Partout", "dans le monde."]],
     sub: "Groupe live et DJ pour mariages juifs et bar mitsva à New York, en Italie, en France et ailleurs. Nous venons sur place, travaillons avec votre organisateur et l’équipe son locale, et apportons la ruach.",
     stat: "Plus de 1 300 mariages",
     heroAlt: "KOLOT, groupe live, en concert lors d’un mariage juif à l’étranger",
