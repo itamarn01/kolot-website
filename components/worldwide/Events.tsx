@@ -17,7 +17,13 @@ const reduced = () =>
 
 /* ------------------------------------------------------------ one slide */
 
-function SlideView({ s, lang, live, onLive, open }: { s: Slide; lang: WwLang; live: boolean; onLive: (on: boolean) => void; open: boolean }) {
+/** "Jewish wedding, Florence": added to every photo's description so it says where it was taken. */
+function placeOf(ev: WwEvent, lang: WwLang) {
+  const kind = lang === "fr" ? ev.kind.fr.charAt(0).toLowerCase() + ev.kind.fr.slice(1) : ev.kind.en;
+  return `${kind}, ${ev.city[lang]}`;
+}
+
+function SlideView({ s, lang, live, onLive, open, place }: { s: Slide; lang: WwLang; live: boolean; onLive: (on: boolean) => void; open: boolean; place: string }) {
   const c = WW_COPY[lang];
   const ref = useRef<HTMLVideoElement>(null);
   const seen = useRef(false);
@@ -56,9 +62,9 @@ function SlideView({ s, lang, live, onLive, open }: { s: Slide; lang: WwLang; li
   return (
     <figure className={`ww-slide${live ? " is-live" : ""}`} style={{ aspectRatio: `${s.w} / ${s.h}` }}>
       {s.clip ? (
-        <video ref={ref} src={`${M}/${s.id}.mp4`} poster={`${M}/${s.id}.webp`} muted loop playsInline preload="none" aria-label={s.cap[lang]} />
+        <video ref={ref} src={`${M}/${s.id}.mp4`} poster={`${M}/${s.id}.webp`} muted loop playsInline preload="none" aria-label={`${s.cap[lang]} – ${place}`} />
       ) : (
-        <img src={`${M}/${s.id}.webp`} alt={s.cap[lang]} width={s.w} height={s.h} draggable={false} decoding="async" />
+        <img src={`${M}/${s.id}.webp`} alt={`${s.cap[lang]} – ${place}`} width={s.w} height={s.h} draggable={false} decoding="async" />
       )}
       {s.sound && (
         <button type="button" className="ww-play" aria-pressed={live} aria-label={`${live ? c.stopSound : c.playSound}: ${s.cap[lang]}`} onClick={toggle} tabIndex={open ? 0 : -1}>
@@ -168,7 +174,7 @@ function Carousel({ ev, lang, open, live, setLive }: { ev: WwEvent; lang: WwLang
     <div className="ww-car" role="group" aria-roledescription="carousel" aria-label={c.gallery(ev.city[lang])}>
       <div ref={track} className="ww-track" onScroll={onScroll} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} tabIndex={open ? 0 : -1}>
         {ev.slides.map((s) => (
-          <SlideView key={s.id} s={s} lang={lang} open={open} live={live === s.id} onLive={(on) => setLive(on ? s.id : null)} />
+          <SlideView key={s.id} s={s} lang={lang} open={open} place={placeOf(ev, lang)} live={live === s.id} onLive={(on) => setLive(on ? s.id : null)} />
         ))}
       </div>
       <div className="ww-ctl">
@@ -266,9 +272,12 @@ export default function Events({ lang }: { lang: WwLang }) {
           <div key={ev.key} className={`ww-item${on ? " is-open" : ""}`} data-ev={ev.key}>
             <h3 className="ww-item__h">
               <button type="button" className="ww-row" id={`ww-${ev.key}-b`} aria-expanded={on} aria-controls={`ww-${ev.key}`} onClick={() => toggle(ev.key)}>
-                <span className="ww-city">{ev.city[lang]}</span>
+                <span className="ww-city">{ev.city[lang]}</span>{" "}
                 {ev.slides[0] && <img className="ww-row__peek" src={`${M}/${ev.slides[0].id}.webp`} alt="" loading="lazy" aria-hidden />}
-                <span className="ww-row__country">{ev.country[lang]}</span>
+                <span className="ww-row__country">
+                  {ev.kind[lang]}
+                  {ev.country[lang] !== ev.city[lang] && <> · {ev.country[lang]}</>}
+                </span>
                 <svg className="ww-toggle" viewBox="0 0 40 40" aria-hidden>
                   <circle cx="20" cy="20" r="19.25" />
                   <path d="M13 20h14" />

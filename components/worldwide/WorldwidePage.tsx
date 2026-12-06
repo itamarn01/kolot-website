@@ -1,7 +1,8 @@
 import { InquireButton } from "../home/Interactive";
 import Motion from "../home/Motion";
 import { SiteFooter, SiteHeader, type LangLink } from "../home/Shell";
-import { WW_COPY, WW_REVIEW, WW_ROUTES, type WwLang } from "@/lib/worldwide";
+import { CONTACT, SITE_URL } from "@/lib/site";
+import { WW_COPY, WW_MEDIA, WW_REVIEW, WW_ROUTES, type WwLang } from "@/lib/worldwide";
 import Events from "./Events";
 import HeroLoop from "./HeroLoop";
 import "../home/home.css";
@@ -31,27 +32,80 @@ function withLogo(text: string) {
   );
 }
 
+/** The band, this page and its FAQ, for search engines and AI assistants. The FAQ is the one shown on the page. */
+function jsonLd(lang: WwLang) {
+  const c = WW_COPY[lang];
+  const page = SITE_URL + WW_ROUTES[lang];
+  const band = `${SITE_URL}/#band`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MusicGroup",
+        "@id": band,
+        name: "KOLOT",
+        alternateName: "קולות",
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/media/kolot-logo-03.svg`,
+        image: SITE_URL + WW_MEDIA.og,
+        description: c.schemaDesc,
+        genre: ["Jewish wedding music", "Israeli music", "Mizrahi", "Hasidic music", "Hora", "Party music"],
+        foundingLocation: { "@type": "Place", name: "Israel" },
+        areaServed: ["Israel", "Worldwide"],
+        telephone: "+972555081080",
+        email: CONTACT.email,
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "booking",
+          telephone: "+972555081080",
+          email: CONTACT.email,
+          url: "https://wa.me/972555081080",
+          availableLanguage: ["English", "Hebrew", "French"],
+        },
+        sameAs: [CONTACT.instagram, CONTACT.youtube, CONTACT.facebook],
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${page}#webpage`,
+        url: page,
+        name: c.metaTitle,
+        description: c.metaDesc,
+        inLanguage: lang,
+        about: { "@id": band },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${page}#faq`,
+        inLanguage: lang,
+        mainEntity: c.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      },
+    ],
+  };
+}
+
 export default function WorldwidePage({ lang }: { lang: WwLang }) {
   const c = WW_COPY[lang];
   return (
     <div className="kh ww" dir="ltr" lang={lang}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(lang)).replace(/</g, "\\u003c") }} />
       <SiteHeader lang={lang} langs={LANGS[lang]} />
 
       <main id="main">
         {/* ---------------------------------------------------------- hero */}
         <section className="kh-hero ww-hero">
-          <HeroLoop />
+          <HeroLoop alt={c.heroAlt} />
           <div className="kh-hero__overlay" aria-hidden />
           <div className="kh-hero__content">
             <p className="kh-label kh-accent ww-hero__eyebrow">{c.eyebrow}</p>
             <h1 className={`ww-h1 ww-h1--${lang}`}>
               {c.h1.map((line, i) => (
                 <span key={i} className={i ? "ww-h1__line kh-accent" : "ww-h1__line"}>
-                  <span>{withLogo(line[0])}</span> <span>{withLogo(line[1])}</span>
+                  <span>{withLogo(line[0])}</span> <span>{withLogo(line[1])}</span>{" "}
                 </span>
               ))}
             </h1>
             <p className="kh-hero__sub">{c.sub}</p>
+            <p className="kh-label kh-accent ww-hero__stat">{c.stat}</p>
             <div className="kh-hero__ctas">
               <InquireButton>{c.plan}</InquireButton>
               <a className="kh-btn kh-btn--outline" href="#moments">
@@ -65,19 +119,36 @@ export default function WorldwidePage({ lang }: { lang: WwLang }) {
         <section className="kh-sec ww-tour" id="moments">
           <div className="kh-wrap">
             <p className="kh-label kh-accent">{c.tourEyebrow}</p>
-            <h2 className="kh-display-l kh-title">{c.tourTitle}</h2>
+            <p className="kh-display-l kh-title">{c.tourTitle}</p>
+            <h2 className="kh-display-m ww-h2">{c.tourH2}</h2>
           </div>
           <Events lang={lang} />
+        </section>
+
+        {/* ---------------------------------------------------- repertoire */}
+        <section className="kh-sec ww-rep" id="repertoire">
+          <div className="kh-wrap">
+            <p className="kh-label kh-accent">{c.repEyebrow}</p>
+            <p className="kh-display-l kh-title">{c.repTitle}</p>
+            <h2 className="kh-display-m ww-h2">{c.repH2}</h2>
+            <p className="kh-body-l ww-soft ww-rep__text">{c.repText}</p>
+            <ul className="ww-add">
+              {c.repItems.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         {/* --------------------------------------------------------- sound */}
         <section className="kh-sec ww-sound" id="sound">
           <div className="kh-wrap">
             <p className="kh-label">{c.soundEyebrow}</p>
-            <h2 className={`kh-display-l ww-sound__h ww-sound__h--${lang}`}>
+            <p className={`kh-display-l ww-sound__h ww-sound__h--${lang}`}>
               <span className="kh-line">{c.soundTitle[0]}</span>
               <span className="kh-line">{c.soundTitle[1]}</span>
-            </h2>
+            </p>
+            <h2 className="kh-display-m ww-h2 ww-sound__h2">{c.soundH2}</h2>
             <div className="ww-sound__cols">
               <p className="kh-body-l">{c.soundText}</p>
               <div>
@@ -92,7 +163,8 @@ export default function WorldwidePage({ lang }: { lang: WwLang }) {
         <section className="kh-sec ww-line" id="lineup">
           <div className="kh-wrap">
             <p className="kh-label kh-accent">{c.lineEyebrow}</p>
-            <h2 className="kh-display-l kh-title">{c.lineTitle}</h2>
+            <p className="kh-display-l kh-title">{c.lineTitle}</p>
+            <h2 className="kh-display-m ww-h2">{c.lineH2}</h2>
             <p className="kh-body ww-soft">{c.lineText}</p>
             <div className="ww-bands">
               {c.bands.map((b) => (
@@ -116,6 +188,7 @@ export default function WorldwidePage({ lang }: { lang: WwLang }) {
                 <li key={a}>{a}</li>
               ))}
             </ul>
+            <p className="kh-body ww-soft ww-price">{c.price}</p>
           </div>
         </section>
 
@@ -141,9 +214,33 @@ export default function WorldwidePage({ lang }: { lang: WwLang }) {
             </a>
           </figure>
         </section>
+
+        {/* ----------------------------------------------------------- faq */}
+        <section className="kh-sec ww-faq" id="faq">
+          <div className="kh-wrap">
+            <p className="kh-label kh-accent">{c.faqEyebrow}</p>
+            <p className="kh-display-l kh-title">{c.faqTitle}</p>
+            <h2 className="kh-display-m ww-h2">{c.faqH2}</h2>
+            <div className="ww-faq__list">
+              {c.faq.map((f) => (
+                <details key={f.q} className="ww-faq__item">
+                  <summary>
+                    <h3 className="ww-faq__q">{f.q}</h3>
+                    <svg className="ww-toggle" viewBox="0 0 40 40" aria-hidden>
+                      <circle cx="20" cy="20" r="19.25" />
+                      <path d="M13 20h14" />
+                      <path className="ww-toggle__v" d="M20 13v14" />
+                    </svg>
+                  </summary>
+                  <p className="kh-body-l ww-soft ww-faq__a">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
 
-      <SiteFooter lang={lang} cta={{ eyebrow: c.ctaEyebrow, title: c.ctaTitle, text: c.ctaText, button: c.ctaButton, whatsapp: true }} />
+      <SiteFooter lang={lang} cta={{ eyebrow: c.ctaEyebrow, title: c.ctaTitle, h2: c.ctaH2, text: c.ctaText, button: c.ctaButton, whatsapp: true, contacts: true }} />
       <Motion />
     </div>
   );
