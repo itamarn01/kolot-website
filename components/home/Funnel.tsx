@@ -222,6 +222,8 @@ export default function AvailabilitySection({
   cta,
   startOpen = false,
   whatsapp,
+  h2,
+  contacts,
 }: {
   lang: UiLang;
   eyebrow: string;
@@ -232,6 +234,10 @@ export default function AvailabilitySection({
   startOpen?: boolean;
   /** label of a second, WhatsApp button next to the main one (none if empty) */
   whatsapp?: string;
+  /** a heading under the title: the title then becomes a plain line and this is the section's h2 */
+  h2?: string;
+  /** shows the email and WhatsApp number as text under the buttons */
+  contacts?: { email: string; whatsapp: string };
 }) {
   const t = T[lang];
   const [phase, setPhase] = useState<Phase>(startOpen ? "form" : "intro");
@@ -395,7 +401,14 @@ export default function AvailabilitySection({
       {phase === "intro" && (
         <div className="kh-wrap kh-cta__in kf-intro">
           <p className="kh-label kh-accent">{eyebrow}</p>
-          <h2 className="kh-display-xl">{title}</h2>
+          {h2 ? (
+            <>
+              <p className="kh-display-xl kf-intro__title">{title}</p>
+              <h2 className="kh-display-m kf-intro__h2">{h2}</h2>
+            </>
+          ) : (
+            <h2 className="kh-display-xl">{title}</h2>
+          )}
           <p className="kh-body-l kh-muted">{text}</p>
           <div className="kh-cta__actions">
             <button type="button" className="kh-btn kh-btn--primary" onClick={start}>
@@ -407,6 +420,14 @@ export default function AvailabilitySection({
               </a>
             )}
           </div>
+          {contacts && (
+            <p className="kf-intro__contacts kh-muted">
+              <a href={`mailto:${contacts.email}`}>{contacts.email}</a>
+              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+                WhatsApp <span dir="ltr">{contacts.whatsapp}</span>
+              </a>
+            </p>
+          )}
         </div>
       )}
 

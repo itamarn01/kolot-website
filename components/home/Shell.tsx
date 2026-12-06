@@ -1,4 +1,5 @@
 import type { UiLang } from "@/lib/types";
+import { CONTACT } from "@/lib/site";
 import { shellCopy, WHATSAPP } from "./copy";
 import AvailabilitySection from "./Funnel";
 import { HeaderShell, InquireButton, MobileMenu } from "./Interactive";
@@ -57,17 +58,30 @@ export function SiteFooter({
   cta,
 }: {
   lang: UiLang;
-  /** the page's own words above the form; `whatsapp` adds the second button */
-  cta?: { eyebrow: string; title: string; text: string; button: string; whatsapp?: boolean };
+  /**
+   * the page's own words above the form; `whatsapp` adds the second button, `h2` a heading under the title,
+   * `contacts` the email and WhatsApp number as text
+   */
+  cta?: { eyebrow: string; title: string; h2?: string; text: string; button: string; whatsapp?: boolean; contacts?: boolean };
 }) {
   const c = shellCopy(lang);
   const t = cta ?? { eyebrow: c.ctaEyebrow, title: c.ctaTitle, text: c.ctaText, button: c.available };
+  const waNumber = lang === "he" ? "055-508-1080" : "+972-55-508-1080";
   return (
     <>
       <section className="kh-cta" id="contact">
         <div className="kh-cta__glow" aria-hidden />
         <div className="kh-cta__beam" aria-hidden />
-        <AvailabilitySection lang={lang} eyebrow={t.eyebrow} title={t.title} text={t.text} cta={t.button} whatsapp={t.whatsapp ? c.whatsapp : undefined} />
+        <AvailabilitySection
+          lang={lang}
+          eyebrow={t.eyebrow}
+          title={t.title}
+          h2={t.h2}
+          text={t.text}
+          cta={t.button}
+          whatsapp={t.whatsapp ? c.whatsapp : undefined}
+          contacts={t.contacts ? { email: CONTACT.email, whatsapp: waNumber } : undefined}
+        />
       </section>
       <footer className="kh-footer">
         <div className="kh-wrap kh-footer__in">
@@ -90,6 +104,13 @@ export function SiteFooter({
               </a>
             ))}
           </nav>
+          {/* the email and WhatsApp number as plain text, not only behind buttons */}
+          <p className="kh-footer__contact">
+            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+              WhatsApp <span dir="ltr">{waNumber}</span>
+            </a>
+          </p>
           <div className="kh-footer__legal">
             <span>© 2026 KOLOT</span>
             {c.legal.map((l) => (

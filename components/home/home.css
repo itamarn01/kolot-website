@@ -824,6 +824,11 @@ img.kh-reel__video { filter: grayscale(1); }
 .kh-cta__beam { position: absolute; top: 48px; left: 50%; width: 1px; height: 120px; background: linear-gradient(180deg, rgba(247, 193, 30, 0), var(--k-accent)); }
 .kh-cta__in { position: relative; display: grid; justify-items: center; }
 .kh-cta__in h2 { margin-block: 24px 24px; }
+.kh-cta__in .kf-intro__title { margin-block: 24px 0; }
+.kh-cta__in .kf-intro__h2 { margin-block: 12px 24px; text-align: center; }
+.kf-intro__contacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin-block-start: 28px; font-size: 15px; }
+.kf-intro__contacts a { border-block-end: 1px solid currentColor; }
+.kf-intro__contacts a:hover { color: var(--k-text); }
 .kh-cta__actions { display: flex; align-items: center; gap: 16px; margin-block-start: 48px; }
 @media (max-width: 767px) {
   .kh-cta { padding-block: 148px 96px; }
@@ -838,7 +843,7 @@ img.kh-reel__video { filter: grayscale(1); }
 .kh-footer__in {
   display: grid;
   grid-template-columns: auto 1fr auto;
-  grid-template-areas: "logo nav legal" "logo nav tag";
+  grid-template-areas: "logo nav legal" "logo contact tag";
   align-items: center;
   column-gap: 48px;
   row-gap: 24px;
@@ -849,9 +854,11 @@ img.kh-reel__video { filter: grayscale(1); }
 .kh-footer__nav a:hover, .kh-footer__legal a:hover { color: var(--k-text); }
 .kh-footer__legal { grid-area: legal; display: flex; gap: 16px; font-size: 13px; color: var(--k-muted); }
 .kh-footer__tag { grid-area: tag; justify-self: end; }
+.kh-footer__contact { grid-area: contact; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; color: var(--k-muted); }
+.kh-footer__contact a:hover { color: var(--k-text); }
 @media (max-width: 1023px) {
-  .kh-footer__in { grid-template-columns: 1fr; grid-template-areas: "logo" "nav" "legal" "tag"; justify-items: center; text-align: center; padding-block: 48px 96px; }
-  .kh-footer__nav, .kh-footer__legal { justify-content: center; }
+  .kh-footer__in { grid-template-columns: 1fr; grid-template-areas: "logo" "nav" "contact" "legal" "tag"; justify-items: center; text-align: center; padding-block: 48px 96px; }
+  .kh-footer__nav, .kh-footer__legal, .kh-footer__contact { justify-content: center; }
   .kh-footer__tag { justify-self: center; }
 }
 
