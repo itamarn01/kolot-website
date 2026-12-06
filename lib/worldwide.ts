@@ -276,7 +276,7 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
     adds: ["Local brass & percussion", "String quartet", "After party with the KOLOT DJ"],
     repEyebrow: "REPERTOIRE",
     repTitle: "From the chuppah to the last dance.",
-    repH2: "Jewish wedding music, the Israeli way",
+    repH2: "Getting everyone on their feet, the Israeli way",
     repText: "One band for the whole day, from the kallah’s chair and the chuppah to the hora, Israeli and Mizrahi hits, Hasidic sets and a full international party.",
     repItems: [
       "Chuppah & ceremony music",
@@ -374,7 +374,7 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
     adds: ["Cuivres et percussions locaux", "Quatuor à cordes", "After party avec le DJ de KOLOT"],
     repEyebrow: "Répertoire",
     repTitle: "De la houppa à la dernière danse.",
-    repH2: "La musique de mariage juif, à l’israélienne",
+    repH2: "Tout le monde debout, à l’israélienne",
     repText: "Un seul groupe pour toute la journée, du kissé kala et de la houppa à la hora, des tubes israéliens et orientaux aux sets hassidiques et à une vraie party internationale.",
     repItems: [
       "Musique de houppa et de cérémonie",
