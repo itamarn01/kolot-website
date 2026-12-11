@@ -82,7 +82,7 @@ export default function PageRenderer({ page }: { page: Page }) {
 
   if (page.layout === "packages") {
     return (
-      <main id="main" className="pk-page" style={{ position: "relative" }}>
+      <main id="main" className="pk-page" dir={lang === "en" ? "ltr" : undefined} style={{ position: "relative" }}>
         <h1 className="visually-hidden">{page.title}</h1>
         <LangSwitch lang={lang} alt={page.alt} className="lang-switch pk-page__lang" />
         {body}
