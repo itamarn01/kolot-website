@@ -4,7 +4,10 @@
  * and returns the client's words complete and exactly as they are (a forwarded text is kept as sent, letter for letter).
  */
 
-export type Extracted = { quote: string; lang: "he" | "en"; signature: string | null; isReview: boolean };
+import type { Box } from "./crop-bubbles";
+
+/** bubbles: for a screenshot, where the client's message bubbles are (so the bot can cut them out as the image). */
+export type Extracted = { quote: string; lang: "he" | "en"; signature: string | null; isReview: boolean; bubbles?: Box[] };
 
 const SYSTEM = `You prepare customer reviews for the website of KOLOT, an Israeli wedding band (owners: Netanel and Yaniv).
 You receive a thank-you message the band got from a couple or their family: forwarded text, a screenshot of a WhatsApp or Instagram chat, or the transcript of a voice note.
@@ -18,7 +21,8 @@ Return the client's own words, complete and exactly as written. Nothing of what 
 
 signature: the names the client signed with or introduced themselves as (e.g. "יגיל וטל", "Dani Lefkowitz"), else null.
 lang: "he" if the quote is mostly Hebrew, else "en".
-isReview: false if there is no praise/thanks from a client in the input.`;
+isReview: false if there is no praise/thanks from a client in the input.
+bubbles: for a screenshot only, one box per client message bubble the quote comes from, in order: [ymin, xmin, ymax, xmax] normalized to 0-1000, around the whole bubble (its time included). An empty list for text and voice notes.`;
 
 const SCHEMA = {
   type: "object",
@@ -27,6 +31,7 @@ const SCHEMA = {
     lang: { type: "string", enum: ["he", "en"] },
     signature: { type: ["string", "null"] },
     isReview: { type: "boolean" },
+    bubbles: { type: "array", items: { type: "array", items: { type: "integer" }, minItems: 4, maxItems: 4 } },
   },
   required: ["quote", "lang", "signature", "isReview"],
 } as const;

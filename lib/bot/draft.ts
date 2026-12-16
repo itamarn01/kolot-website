@@ -3,6 +3,8 @@
  * text, and reads it back from the message when a button is pressed or someone replies to it.
  */
 
+import type { Box } from "./crop-bubbles";
+
 export type Draft = {
   quote: string;
   name: string | null; // null = not set yet
@@ -11,6 +13,8 @@ export type Draft = {
   lang: "he" | "en";
   pinned: boolean;
   audioFileId: string | null;
+  /** the screenshot the review came from and where its bubbles are: the social image is cut out of it */
+  shot: { fileId: string; boxes: Box[] } | null;
 };
 
 const HEAD = "📝 טיוטת המלצה";
@@ -31,6 +35,7 @@ export function renderDraft(d: Draft): string {
     `🌐 שפה: ${d.lang === "he" ? "עברית" : "English"}`,
     `📌 עמוד הבית: ${d.pinned ? "כן, בראש הקרוסלה" : "לא"}`,
     ...(d.audioFileId ? [`🎙 הקלטה: ${d.audioFileId}`] : []),
+    ...(d.shot ? [`🖼 צילום מסך: ${d.shot.fileId} @ ${d.shot.boxes.map((b) => b.join(",")).join(" ")}`] : []),
     "",
     "↩️ לתיקון: שלחו שם · מקום (למשל: דנה ויוסי · האחוזה), או ״ציטוט:״ ואחריו הנוסח המתוקן.",
   ].join("\n");
@@ -55,7 +60,18 @@ export function parseDraft(text: string): Draft {
     lang: field("🌐") === "English" ? "en" : "he",
     pinned: (field("📌") ?? "").startsWith("כן"),
     audioFileId: field("🎙"),
+    shot: parseShot(field("🖼")),
   };
+}
+
+function parseShot(v: string | null): Draft["shot"] {
+  const m = v?.match(/^(\S+)\s*@\s*(.*)$/);
+  if (!m) return null;
+  const boxes = m[2]
+    .split(/\s+/)
+    .map((b) => b.split(",").map(Number))
+    .filter((b): b is Box => b.length === 4 && b.every((n) => Number.isFinite(n)));
+  return boxes.length ? { fileId: m[1], boxes } : null;
 }
 
 /** A reply to a draft: "ציטוט: ...", "שם: ...", "מקום: ...", or simply "names · venue". */

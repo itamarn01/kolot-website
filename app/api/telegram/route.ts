@@ -1,5 +1,6 @@
 import { after } from "next/server";
 import { applyReply, isDraft, looksLikeDraftFix, parseDraft, renderDraft, type Draft } from "@/lib/bot/draft";
+import { cropBubbles } from "@/lib/bot/crop-bubbles";
 import { extractReview } from "@/lib/bot/extract";
 import { updateJson, writeFile } from "@/lib/bot/github";
 import { reviewImage } from "@/lib/bot/review-image";
@@ -42,7 +43,7 @@ const HELP = [
   "✅ לחצו ״פרסום באתר״, והאתר מתעדכן תוך 1–2 דקות.",
   "",
   "📲 אחרי הפרסום תקבלו הודעה מוכנה לזוג, עם לינק שמעתיק את ההמלצה ופותח את גוגל.",
-  "🖼 ואחריה את ההמלצה כתמונה שקופה (PNG), מוכנה להעברה לסושיאל.",
+  "🖼 ואחריה את ההמלצה כתמונה שקופה (PNG), מוכנה להעברה לסושיאל. המלצה מצילום מסך נחתכת מהצילום עצמו (הכי חד: לשלוח את הצילום כקובץ).",
   "",
   "/list – ההמלצות האחרונות באתר (בקשת ביקורת בגוגל / תמונה לסושיאל / הסרה)",
   "/google – הודעה מוכנה ללקוחות שעוד לא כתבו כלום",
@@ -106,16 +107,28 @@ async function sendReviewAsk(chat: number, r: Pick<Review, "id" | "lang">) {
   await sayForWhatsApp(chat, reviewAskMessage(r));
 }
 
-/** The review as a transparent PNG (chat bubble), for whoever posts on social media. */
-async function sendReviewImage(chat: number, r: Pick<Review, "quote" | "lang" | "name" | "venue">) {
+/**
+ * The review as a transparent PNG (chat bubble), for whoever posts on social media. A review that came as a
+ * screenshot is cut out of that screenshot (the real bubbles); otherwise, or if cutting fails, it's drawn.
+ */
+async function sendReviewImage(chat: number, r: Pick<Review, "quote" | "lang" | "name" | "venue">, shot?: Draft["shot"]) {
   try {
     await tg("sendChatAction", { chat_id: chat, action: "upload_document" }).catch(() => {});
-    const png = await reviewImage(r.quote, r.lang === "en" ? "en" : "he");
+    let png: Buffer | null = null;
+    if (shot) {
+      png = await downloadFile(shot.fileId)
+        .then(({ bytes }) => cropBubbles(bytes, shot.boxes))
+        .catch((e) => (console.error("[telegram-bot] crop", e), null));
+    }
+    const cut = !!png;
+    png ??= await reviewImage(r.quote, r.lang === "en" ? "en" : "he");
     const who = r.name ? `${r.name}${r.venue ? ` · ${r.venue}` : ""}` : "אנונימי";
     const slug = (r.name ?? "review").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "review";
     await tgFile("sendDocument", "document", { bytes: png, name: `kolot-${slug}.png`, type: "image/png" }, {
       chat_id: chat,
-      caption: `🖼 ההמלצה כתמונה שקופה לסושיאל (PNG)\n${who}`,
+      caption: cut
+        ? `🖼 ההמלצה לסושיאל, חתוכה מצילום המסך (PNG שקוף)\n${who}`
+        : `🖼 ההמלצה כתמונה שקופה לסושיאל (PNG)${shot ? "\n(לא הצלחתי לחתוך מצילום המסך, אז ציירתי אותה)" : ""}\n${who}`,
     });
   } catch (e) {
     console.error("[telegram-bot] review image", e);
@@ -140,12 +153,14 @@ async function onReview(m: TgMessage) {
   const busy = (n: number, total: number) =>
     tg("editMessageText", { chat_id: chat, message_id: wait.message_id, text: `⏳ גוגל עמוס כרגע, מנסה שוב (${n}/${total})…` }).catch(() => {});
   let ex;
+  let shotId: string | null = null;
   if (audio) {
     const { bytes } = await downloadFile(audio.file_id);
     const mime = audio.mime_type && audio.mime_type !== "audio/opus" ? audio.mime_type : "audio/ogg";
     ex = await extractReview({ audio: bytes, mediaType: mime }, busy);
   } else if (m.photo?.length || imageDoc) {
     const fileId = imageDoc?.file_id ?? m.photo![m.photo!.length - 1].file_id;
+    shotId = fileId;
     const { bytes, path } = await downloadFile(fileId);
     const mediaType = path.endsWith(".png") ? "image/png" : path.endsWith(".webp") ? "image/webp" : "image/jpeg";
     ex = await extractReview({ image: bytes, mediaType }, busy);
@@ -167,6 +182,7 @@ async function onReview(m: TgMessage) {
     lang: ex.lang,
     pinned: false,
     audioFileId: audio?.file_id ?? null,
+    shot: shotId && ex.bubbles?.length ? { fileId: shotId, boxes: ex.bubbles } : null,
   };
   await tg("editMessageText", { chat_id: chat, message_id: wait.message_id, text: renderDraft(d), reply_markup: draftButtons(d) });
   await pin(chat, wait.message_id);
@@ -309,7 +325,7 @@ async function onButton(q: NonNullable<TgUpdate["callback_query"]>) {
       const who = review.name ? `${review.name}${review.venue ? ` · ${review.venue}` : ""}` : "אנונימי";
       await edit(`✅ פורסם! יופיע באתר תוך 1–2 דקות\nkolotband.co.il/reviews/\n\n${d.quote}\n— ${who}`, keyboard([[{ text: "🗑 הסרה מהאתר", callback_data: `rm:${rid}` }]]));
       await sendReviewAsk(chat, review);
-      return void (await sendReviewImage(chat, review));
+      return void (await sendReviewImage(chat, review, d.shot));
     }
     await ack();
   } catch (e) {
