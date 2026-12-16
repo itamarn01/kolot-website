@@ -1222,6 +1222,17 @@ html.kh-menu-open .a11y-btn { opacity: 0; pointer-events: none; transform: scale
 .kh-ask__quote .kh-label { letter-spacing: 0.12em; }
 .kh-ask__quote blockquote { margin: 0; font-size: 18px; font-weight: 300; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
 .kh-ask__quote figcaption { font-size: 15px; color: var(--k-muted); }
+.kh-ask__quote-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.kh-ask__edit { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--k-accent); border-radius: 999px; color: var(--k-accent); font-size: 14px; white-space: nowrap; }
+.kh-ask__edit:hover { background: var(--k-accent); color: var(--k-on-accent); }
+.kh-ask__box {
+  width: 100%; min-height: 8em; resize: none; overflow: hidden;
+  padding: 14px 16px; border: 1px solid var(--k-accent); background: var(--k-bg); color: var(--k-text);
+  font: inherit; font-size: 18px; font-weight: 300; line-height: 1.6;
+}
+.kh-ask__box:focus { outline: none; box-shadow: 0 0 0 1px var(--k-accent); }
+.kh-ask__edit-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.kh-ask__edit-bar .kh-ask__copy { justify-self: auto; }
 .kh-ask__note { text-align: center; font-size: 14px; color: var(--k-muted); }
 .kh-ask__foot { text-align: center; padding: 8px 20px 32px; font-size: 13px; }
 

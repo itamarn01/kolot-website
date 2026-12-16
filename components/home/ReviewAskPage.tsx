@@ -9,22 +9,26 @@ import "./home.css";
 
 /**
  * /r/<id> and /en/r/<id>: the page a couple gets on WhatsApp after their review is on the site.
- * One button copies their own words and opens Google's review form; all that's left is stars, paste, post.
+ * One button copies their own words (edited here first if they like) and opens Google's review form; all that's left is stars, paste, post.
  * Google can't take pre-filled text or a review posted for someone else, so this is as short as it gets.
  */
 
-const COPY: Record<Lang, StepsCopy & { title: string; eyebrow: string; text: string; yours: string; note: string; site: string; home: string }> = {
+const COPY: Record<Lang, StepsCopy & { title: string; eyebrow: string; text: string; more: string; note: string; site: string; home: string }> = {
   he: {
     eyebrow: "תודה מכל הלהקה",
     title: "ההודעה שלכם ריגשה אותנו",
     text: "נשמח מאוד אם תפרסמו אותה גם בגוגל. זה עוזר לזוגות אחרים למצוא אותנו, והכול כבר מוכן: 20 שניות וזהו.",
+    more: "רוצים לשנות משהו? אפשר לערוך את ההודעה למטה לפני שמעתיקים.",
     go: "העתיקו ופרסמו בגוגל",
     copied: "✓ הטקסט הועתק. עכשיו בחלון של גוגל:",
     failed: "לא הצלחנו להעתיק אוטומטית. סמנו את הטקסט למטה והעתיקו, ואז פרסמו בגוגל.",
     steps: ["לוחצים על הכפתור: הטקסט שלכם מועתק וגוגל נפתח", "בוחרים 5 כוכבים ★", "לחיצה ארוכה בתיבת הטקסט ← הדבק ← פרסם"],
     copyOnly: "רק להעתיק את הטקסט",
     yours: "ההודעה שלכם (זה מה שיועתק)",
-    note: "אפשר לערוך את הטקסט בגוגל לפני הפרסום. צריך להיות מחוברים לחשבון גוגל.",
+    edit: "לערוך",
+    done: "סיימתי לערוך",
+    reset: "לחזור לנוסח המקורי",
+    note: "הכפתור מעתיק את ההודעה כפי שהיא כאן, כולל השינויים שלכם. צריך להיות מחוברים לחשבון גוגל.",
     site: "לאתר של קולות",
     home: "/",
   },
@@ -32,13 +36,17 @@ const COPY: Record<Lang, StepsCopy & { title: string; eyebrow: string; text: str
     eyebrow: "Thank you from the whole band",
     title: "Your message moved us",
     text: "We'd love it if you posted it on Google too. It helps other couples find us, and it's all ready: 20 seconds and done.",
+    more: "Want to change something? You can edit your message below before copying.",
     go: "Copy & post on Google",
     copied: "✓ Copied. Now, in the Google window:",
     failed: "We couldn't copy it automatically. Select the text below, copy it, then post on Google.",
     steps: ["Tap the button: your text is copied and Google opens", "Pick 5 stars ★", "Long-press the text box → Paste → Post"],
     copyOnly: "Just copy the text",
     yours: "Your message (this is what gets copied)",
-    note: "You can edit the text on Google before posting. You need to be signed in to a Google account.",
+    edit: "Edit",
+    done: "Done editing",
+    reset: "Back to the original",
+    note: "The button copies your message as it is here, edits included. You need to be signed in to a Google account.",
     site: "KOLOT website",
     home: "/en/",
   },
@@ -89,16 +97,18 @@ export default async function ReviewAskPage({ lang, params }: { lang: Lang; para
         <div className="kh-ask__intro">
           <p className="kh-label kh-accent">{c.eyebrow}</p>
           <h1 className="kh-display-l">{c.title}</h1>
-          <p className="kh-body kh-muted">{c.text}</p>
+          <p className="kh-body kh-muted">
+            {c.text} {c.more}
+          </p>
         </div>
 
-        <GoogleReviewSteps text={r.quote} href={GOOGLE_REVIEW_URL} t={c} />
-
-        <figure className="kh-ask__quote" lang={r.lang} dir={r.lang === "he" ? "rtl" : "ltr"}>
-          <p className="kh-label kh-muted">{c.yours}</p>
-          <blockquote>{r.quote}</blockquote>
-          {r.name && <figcaption>{reviewWho(r)}</figcaption>}
-        </figure>
+        <GoogleReviewSteps
+          text={r.quote}
+          lang={r.lang}
+          who={r.name ? reviewWho(r) : undefined}
+          href={GOOGLE_REVIEW_URL}
+          t={c}
+        />
 
         <p className="kh-ask__note">{c.note}</p>
       </main>
