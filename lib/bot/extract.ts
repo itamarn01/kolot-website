@@ -1,7 +1,7 @@
 /**
  * Turns what the partners send (forwarded text, a screenshot, a voice note) into a review draft.
  * Gemini (GEMINI_API_KEY, optional GEMINI_MODEL) reads text, screenshots and voice notes directly
- * and trims greetings / signatures, keeping the client's words exactly as they are.
+ * and returns the client's words complete and exactly as they are (a forwarded text is kept as sent, letter for letter).
  */
 
 export type Extracted = { quote: string; lang: "he" | "en"; signature: string | null; isReview: boolean };
@@ -9,12 +9,12 @@ export type Extracted = { quote: string; lang: "he" | "en"; signature: string | 
 const SYSTEM = `You prepare customer reviews for the website of KOLOT, an Israeli wedding band (owners: Netanel and Yaniv).
 You receive a thank-you message the band got from a couple or their family: forwarded text, a screenshot of a WhatsApp or Instagram chat, or the transcript of a voice note.
 
-Return the client's own words, exactly as written:
-- Never translate, rephrase, correct spelling or punctuation, or "improve" anything. Keep emojis and line breaks.
-- In screenshots, take only the messages the client wrote. Skip the band's own replies (the account owner's bubbles: green on WhatsApp, purple/blue on Instagram), reactions, menus and system text.
-- Several consecutive client messages that belong together: join them with line breaks, in order.
-- Remove only: an opening greeting addressed to the band or a band member ("היי נתנאל", "מה קורה אחי?", "Hi Netanel", "Boker tov"), a closing signature with the senders' names, phone numbers, dates and times, and lines unrelated to the praise (payments, logistics, requests for videos).
-- For a voice note, transcribe the speaker word for word in the language spoken; drop filler sounds only at the very start ("um", "אממ").
+Return the client's own words, complete and exactly as written. Nothing of what the client wrote is ever removed or changed:
+- Never translate, rephrase, shorten, correct spelling or punctuation, or "improve" anything.
+- Keep everything in the client's messages from the first word to the last: greetings ("Hey!", "היי נתנאל"), sign-offs and names, emojis and line breaks included.
+- In screenshots, take only the messages the client wrote. Skip the band's own replies (the account owner's bubbles: green on WhatsApp, purple/blue on Instagram), reactions, timestamps, menus and system text.
+- Several consecutive client messages that belong together: join them with line breaks, in order. A whole message about something else (payments, logistics, asking for videos) is left out as a whole; never cut words out of a message.
+- For a voice note, transcribe the speaker word for word, in the language spoken.
 
 signature: the names the client signed with or introduced themselves as (e.g. "יגיל וטל", "Dani Lefkowitz"), else null.
 lang: "he" if the quote is mostly Hebrew, else "en".
@@ -35,6 +35,16 @@ type Input =
   | { text: string }
   | { image: Buffer; mediaType: "image/jpeg" | "image/png" | "image/webp" }
   | { audio: Buffer; mediaType: string };
+
+/**
+ * A forwarded text exactly as sent. Only WhatsApp's copy header goes ("[18:42, 16/12/2026] Shaina: "):
+ * it's not part of what they wrote.
+ */
+export function asSent(text: string): string {
+  return text
+    .replace(/^\[\d{1,2}[:.]\d{2}(?:[:.]\d{2})?(?:\s?[AaPp]\.?[Mm]\.?)?,\s*\d{1,4}[./-]\d{1,2}[./-]\d{1,4}\]\s*[^:\n]{1,40}:\s?/gm, "")
+    .trim();
+}
 
 /** Hebrew-letter share decides the language when Gemini isn't available. */
 export function guessLang(s: string): "he" | "en" {
@@ -119,7 +129,7 @@ export async function extractReview(input: Input, onRetry?: OnRetry): Promise<Ex
   const key = process.env.GEMINI_API_KEY;
   if (!key) {
     if (!("text" in input)) throw new Error("Reading screenshots and voice notes needs GEMINI_API_KEY.");
-    return { quote: input.text.trim(), lang: guessLang(input.text), signature: null, isReview: true };
+    return { quote: asSent(input.text), lang: guessLang(input.text), signature: null, isReview: true };
   }
   const parts: Part[] =
     "text" in input
@@ -140,7 +150,7 @@ export async function extractReview(input: Input, onRetry?: OnRetry): Promise<Ex
   } catch (e) {
     // Gemini overloaded: a forwarded text still becomes a draft as-is (fix the name by replying to it).
     if (e instanceof GeminiBusy && "text" in input) {
-      return { quote: input.text.trim(), lang: guessLang(input.text), signature: null, isReview: true };
+      return { quote: asSent(input.text), lang: guessLang(input.text), signature: null, isReview: true };
     }
     throw e;
   }
@@ -151,5 +161,7 @@ export async function extractReview(input: Input, onRetry?: OnRetry): Promise<Ex
   const cand = data.candidates?.[0];
   const text = cand?.content?.parts?.map((p) => p.text ?? "").join("");
   if (!text) throw new Error(`Gemini returned no text (${data.promptFeedback?.blockReason ?? cand?.finishReason ?? "unknown"}).`);
-  return JSON.parse(text) as Extracted;
+  const ex = JSON.parse(text) as Extracted;
+  // a forwarded text is the couple's message itself: it goes on the site exactly as sent, Gemini only reads names / language
+  return "text" in input ? { ...ex, quote: asSent(input.text) } : ex;
 }

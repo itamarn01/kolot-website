@@ -13,6 +13,22 @@ export async function tg<T = unknown>(method: string, body: Record<string, unkno
   return data.result;
 }
 
+/** Sends a file (multipart). A PNG goes as a document, not a photo: Telegram turns photos into JPEG and drops transparency. */
+export async function tgFile<T = unknown>(
+  method: string,
+  field: string,
+  file: { bytes: Buffer; name: string; type: string },
+  body: Record<string, string | number>,
+): Promise<T> {
+  const form = new FormData();
+  for (const [k, v] of Object.entries(body)) form.append(k, String(v));
+  form.append(field, new Blob([new Uint8Array(file.bytes)], { type: file.type }), file.name);
+  const res = await fetch(`https://api.telegram.org/bot${token()}/${method}`, { method: "POST", body: form });
+  const data = (await res.json()) as { ok: boolean; result: T; description?: string };
+  if (!data.ok) throw new Error(`Telegram ${method}: ${data.description}`);
+  return data.result;
+}
+
 /** Downloads a file the user sent (photo, voice, audio). */
 export async function downloadFile(fileId: string): Promise<{ bytes: Buffer; path: string }> {
   const file = await tg<{ file_path: string }>("getFile", { file_id: fileId });

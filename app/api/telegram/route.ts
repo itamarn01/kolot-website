@@ -2,7 +2,8 @@ import { after } from "next/server";
 import { applyReply, isDraft, looksLikeDraftFix, parseDraft, renderDraft, type Draft } from "@/lib/bot/draft";
 import { extractReview } from "@/lib/bot/extract";
 import { updateJson, writeFile } from "@/lib/bot/github";
-import { downloadFile, keyboard, tg, type TgMessage, type TgUpdate } from "@/lib/bot/telegram";
+import { reviewImage } from "@/lib/bot/review-image";
+import { downloadFile, keyboard, tg, tgFile, type TgMessage, type TgUpdate } from "@/lib/bot/telegram";
 import { googleAskMessage, reviewAskMessage, type Review } from "@/lib/reviews";
 
 /**
@@ -41,8 +42,9 @@ const HELP = [
   "✅ לחצו ״פרסום באתר״, והאתר מתעדכן תוך 1–2 דקות.",
   "",
   "📲 אחרי הפרסום תקבלו הודעה מוכנה לזוג, עם לינק שמעתיק את ההמלצה ופותח את גוגל.",
+  "🖼 ואחריה את ההמלצה כתמונה שקופה (PNG), מוכנה להעברה לסושיאל.",
   "",
-  "/list – ההמלצות האחרונות באתר (הסרה / בקשת ביקורת בגוגל)",
+  "/list – ההמלצות האחרונות באתר (בקשת ביקורת בגוגל / תמונה לסושיאל / הסרה)",
   "/google – הודעה מוכנה ללקוחות שעוד לא כתבו כלום",
   "/status – בדיקת חיבור (אם הבוט עונה לאט)",
 ].join("\n");
@@ -102,6 +104,23 @@ async function sayForWhatsApp(chat: number, text: string) {
 async function sendReviewAsk(chat: number, r: Pick<Review, "id" | "lang">) {
   await say(chat, "👇 הודעה מוכנה לזוג: העתיקו לצ'אט שלהם או לחצו ״שליחה בווטסאפ״.");
   await sayForWhatsApp(chat, reviewAskMessage(r));
+}
+
+/** The review as a transparent PNG (chat bubble), for whoever posts on social media. */
+async function sendReviewImage(chat: number, r: Pick<Review, "quote" | "lang" | "name" | "venue">) {
+  try {
+    await tg("sendChatAction", { chat_id: chat, action: "upload_document" }).catch(() => {});
+    const png = await reviewImage(r.quote, r.lang === "en" ? "en" : "he");
+    const who = r.name ? `${r.name}${r.venue ? ` · ${r.venue}` : ""}` : "אנונימי";
+    const slug = (r.name ?? "review").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "review";
+    await tgFile("sendDocument", "document", { bytes: png, name: `kolot-${slug}.png`, type: "image/png" }, {
+      chat_id: chat,
+      caption: `🖼 ההמלצה כתמונה שקופה לסושיאל (PNG)\n${who}`,
+    });
+  } catch (e) {
+    console.error("[telegram-bot] review image", e);
+    await say(chat, `⚠️ לא הצלחתי להכין את התמונה של ההמלצה: ${(e as Error).message}`);
+  }
 }
 
 /** For clients who didn't write anything: the short kolotband.co.il/google link, in Hebrew and English. */
@@ -216,6 +235,14 @@ async function onButton(q: NonNullable<TgUpdate["callback_query"]>) {
       if (!r) return void (await say(chat, "ההמלצה הזאת כבר לא באתר."));
       return void (await sendReviewAsk(chat, r));
     }
+    if (data.startsWith("img:")) {
+      await ack("מכין תמונה…");
+      const { readFile } = await import("@/lib/bot/github");
+      const all = JSON.parse((await readFile(REVIEWS)).text) as Review[];
+      const r = all.find((x) => x.id === data.slice(4));
+      if (!r) return void (await say(chat, "ההמלצה הזאת כבר לא באתר."));
+      return void (await sendReviewImage(chat, r));
+    }
     if (data.startsWith("rmy:")) {
       await ack("מסיר…");
       const rid = data.slice(4);
@@ -281,7 +308,8 @@ async function onButton(q: NonNullable<TgUpdate["callback_query"]>) {
       await updateJson<Review[]>(REVIEWS, `Reviews bot: add ${review.name ?? "anonymous"}${review.venue ? ` (${review.venue})` : ""}`, (all) => [review, ...all]);
       const who = review.name ? `${review.name}${review.venue ? ` · ${review.venue}` : ""}` : "אנונימי";
       await edit(`✅ פורסם! יופיע באתר תוך 1–2 דקות\nkolotband.co.il/reviews/\n\n${d.quote}\n— ${who}`, keyboard([[{ text: "🗑 הסרה מהאתר", callback_data: `rm:${rid}` }]]));
-      return void (await sendReviewAsk(chat, review));
+      await sendReviewAsk(chat, review);
+      return void (await sendReviewImage(chat, review));
     }
     await ack();
   } catch (e) {
@@ -291,7 +319,10 @@ async function onButton(q: NonNullable<TgUpdate["callback_query"]>) {
 }
 
 const reviewButtons = (rid: string) =>
-  keyboard([[{ text: "📲 בקשה לגוגל", callback_data: `ask:${rid}` }, { text: "🗑 הסרה מהאתר", callback_data: `rm:${rid}` }]]);
+  keyboard([
+    [{ text: "📲 בקשה לגוגל", callback_data: `ask:${rid}` }, { text: "🖼 תמונה לסושיאל", callback_data: `img:${rid}` }],
+    [{ text: "🗑 הסרה מהאתר", callback_data: `rm:${rid}` }],
+  ]);
 
 /** The latest reviews on the site, each with a remove button. Reads GitHub so it's always current. */
 async function listRecent(chat: number) {

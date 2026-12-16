@@ -297,6 +297,25 @@ function Arrows({ lang, onPrev, onNext }: { lang: Lang; onPrev: () => void; onNe
 
 /* ------------------------------------------------------------ reviews */
 
+/**
+ * A long review scrolls inside its card instead of being cut off. While there's more below,
+ * the bottom fades out (data-more) so it's clear the text goes on.
+ */
+function ReviewQuote({ text }: { text: string }) {
+  const ref = useRef<HTMLQuoteElement>(null);
+  const [more, setMore] = useState(false);
+  const check = () => {
+    const el = ref.current;
+    if (el) setMore(el.scrollTop + el.clientHeight < el.scrollHeight - 4);
+  };
+  useEffect(check, [text]);
+  return (
+    <blockquote ref={ref} className="kh-review__quote" data-more={more || undefined} onScroll={check}>
+      “{text}”
+    </blockquote>
+  );
+}
+
 export function ReviewsCarousel({ lang, reviews }: { lang: Lang; reviews: ReviewCard[] }) {
   const { ref, step } = useTrack();
   const [idx, setIdx] = useState(0);
@@ -331,6 +350,8 @@ export function ReviewsCarousel({ lang, reviews }: { lang: Lang; reviews: Review
       onMouseLeave={() => (paused.current = false)}
       onFocus={() => (paused.current = true)}
       onBlur={() => (paused.current = false)}
+      // on a phone there's no hover: once they touch a card (to read or scroll it), stop moving on
+      onTouchStart={() => (paused.current = true)}
     >
       <div ref={ref} className="kh-track kh-reviews__track" onScroll={onScroll} tabIndex={0} aria-roledescription="carousel">
         {reviews.map((r) => (
@@ -339,7 +360,7 @@ export function ReviewsCarousel({ lang, reviews }: { lang: Lang; reviews: Review
               <div className="kh-label kh-accent" aria-label="5/5">
                 ★★★★★
               </div>
-              <blockquote className="kh-review__quote">“{r.quote}”</blockquote>
+              <ReviewQuote text={r.quote} />
             </div>
             <figcaption>{r.who}</figcaption>
           </figure>

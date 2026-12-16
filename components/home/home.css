@@ -527,7 +527,6 @@ img.kh-reel__video { filter: grayscale(1); }
 .kh-marquee__row--fill .kh-marquee__q { font-size: clamp(64px, 10.4vw, 150px); line-height: 0.88; color: var(--k-accent); }
 .kh-marquee__row--outline .kh-marquee__q { font-size: clamp(40px, 6.67vw, 96px); line-height: 0.92; color: transparent; -webkit-text-stroke: 1px var(--k-accent); }
 .kh-marquee__row--outline .kh-marquee__inner { animation-duration: 45s; }
-.kh-marquee:hover .kh-marquee__inner { animation-play-state: paused; }
 @keyframes kh-marq { to { transform: translateX(-50%); } }
 @media (max-width: 767px) { .kh-marquee { padding-block: 20px 40px; gap: 14px; } .kh-marquee__dot { font-size: 24px; } }
 
@@ -1093,7 +1092,17 @@ html.kh-menu-open .a11y-btn { opacity: 0; pointer-events: none; transform: scale
 }
 
 /* ------------------------------------------------------------ reviews (carousel extras + /reviews page) */
-.kh-review__quote { white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+/* up to 6 lines show; a longer review scrolls inside the card */
+.kh-review__quote {
+  white-space: pre-line;
+  max-height: calc(1.5em * 6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--k-line) transparent;
+  padding-inline-end: 8px;
+}
+.kh-review__quote[data-more] { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.2em), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 2.2em), transparent); }
 .kh-reviews__all { margin-block-start: 20px; }
 .kh-link { display: inline-flex; gap: 8px; align-items: center; font-size: 15px; border-block-end: 1px solid var(--k-accent); padding-block-end: 4px; transition: color 0.25s; }
 .kh-link:hover { color: var(--k-accent); }
