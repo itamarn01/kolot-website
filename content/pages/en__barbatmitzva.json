@@ -3,8 +3,8 @@
  "route": "/en/barbatmitzva/",
  "lang": "en",
  "alt": "/להקה-לחתונה-copy/",
- "title": "barbatmitzva – KOLOT – קולות",
- "description": null,
+ "title": "Bar & Bat Mitzvah Band in Israel | KOLOT",
+ "description": "A live band for bar and bat mitzvahs in Israel, with energy that gets the whole family dancing: a rich repertoire, top musicians and singers, and a DJ.",
  "layout": "default",
  "sections": [
   {
@@ -18,7 +18,7 @@
    "type": "banner",
    "variant": "lines",
    "color": "cyan",
-   "title": "Bar/Bat Mitzva"
+   "title": "Bar/Bat Mitzvah Band"
   },
   {
    "type": "intro",

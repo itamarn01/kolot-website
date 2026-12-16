@@ -2,6 +2,7 @@ import { InquireButton } from "../home/Interactive";
 import Motion from "../home/Motion";
 import { SiteFooter, SiteHeader, type LangLink } from "../home/Shell";
 import { CONTACT, SITE_URL } from "@/lib/site";
+import { BAND_ID } from "@/lib/schema";
 import { WW_COPY, WW_MEDIA, WW_REVIEW, WW_ROUTES, type WwLang } from "@/lib/worldwide";
 import Events from "./Events";
 import HeroLoop from "./HeroLoop";
@@ -32,38 +33,13 @@ function withLogo(text: string) {
   );
 }
 
-/** The band, this page and its FAQ, for search engines and AI assistants. The FAQ is the one shown on the page. */
+/** This page and its FAQ, for search engines and AI assistants (the band itself is in RootShell). The FAQ is the one shown on the page. */
 function jsonLd(lang: WwLang) {
   const c = WW_COPY[lang];
   const page = SITE_URL + WW_ROUTES[lang];
-  const band = `${SITE_URL}/#band`;
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "MusicGroup",
-        "@id": band,
-        name: "KOLOT",
-        alternateName: "קולות",
-        url: `${SITE_URL}/`,
-        logo: `${SITE_URL}/media/kolot-logo-03.svg`,
-        image: SITE_URL + WW_MEDIA.og,
-        description: c.schemaDesc,
-        genre: ["Jewish wedding music", "Israeli music", "Mizrahi", "Hasidic music", "Hora", "Party music"],
-        foundingLocation: { "@type": "Place", name: "Israel" },
-        areaServed: ["Israel", "Worldwide"],
-        telephone: "+972555081080",
-        email: CONTACT.email,
-        contactPoint: {
-          "@type": "ContactPoint",
-          contactType: "booking",
-          telephone: "+972555081080",
-          email: CONTACT.email,
-          url: "https://wa.me/972555081080",
-          availableLanguage: ["English", "Hebrew", "French"],
-        },
-        sameAs: [CONTACT.instagram, CONTACT.youtube, CONTACT.facebook],
-      },
       {
         "@type": "WebPage",
         "@id": `${page}#webpage`,
@@ -71,7 +47,7 @@ function jsonLd(lang: WwLang) {
         name: c.metaTitle,
         description: c.metaDesc,
         inLanguage: lang,
-        about: { "@id": band },
+        about: { "@id": BAND_ID },
       },
       {
         "@type": "FAQPage",

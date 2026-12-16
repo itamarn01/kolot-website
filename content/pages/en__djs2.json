@@ -3,8 +3,8 @@
  "route": "/en/djs2/",
  "lang": "en",
  "alt": "/djs/",
- "title": "Djs2 – KOLOT – קולות",
- "description": null,
+ "title": "Wedding DJ in Israel | KOLOT",
+ "description": "KOLOT's DJs for weddings, after parties and events in Israel, alone or with the live band. They read the crowd and play the right song at the right moment.",
  "layout": "default",
  "sections": [
   {
@@ -18,7 +18,7 @@
    "type": "banner",
    "variant": "lines",
    "color": "orange",
-   "title": "DJ's",
+   "title": "DJs",
    "anchor": null
   },
   {

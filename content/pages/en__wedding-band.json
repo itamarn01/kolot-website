@@ -3,8 +3,8 @@
  "route": "/en/wedding-band/",
  "lang": "en",
  "alt": "/להקה-לחתונה/",
- "title": "wedding band – KOLOT – קולות",
- "description": null,
+ "title": "Jewish Wedding Musicians in Israel – Live Band & DJ | KOLOT",
+ "description": "Live Jewish wedding band in Israel: 5 musicians and a singer up to a flagship line-up with horns, DJ and after party. Hasidic, Israeli, Mizrahi and Top 40.",
  "layout": "default",
  "sections": [
   {
@@ -19,7 +19,7 @@
    "type": "banner",
    "variant": "lines",
    "color": "cyan",
-   "title": "wedding band",
+   "title": "Jewish Wedding Band",
    "anchor": null
   },
   {

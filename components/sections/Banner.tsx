@@ -14,9 +14,10 @@ type Props = {
 const isLatin = (s: string) => !/[֐-׿]/.test(s);
 
 /** The angled colored title bars that open every section of the site. */
-export default function Banner({ variant, color, title, subtitle, anchor, first, as = "h2" }: Props) {
-  const H = as;
+export default function Banner({ variant, color, title, subtitle, anchor, lang, first, as = "h2" }: Props) {
   const titleLang = isLatin(title) ? "en" : "he";
+  // A title in the other language ("TESTIMONIALS" on a Hebrew page, "צרו קשר" on an English one) is decoration, not a section heading
+  const H = as === "h2" && titleLang !== lang ? "p" : as;
   return (
     <section
       id={anchor ?? undefined}

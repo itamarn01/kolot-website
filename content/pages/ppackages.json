@@ -3,8 +3,9 @@
  "route": "/ppackages/",
  "lang": "he",
  "alt": "/en/ppackages-en/",
- "title": "ppackages – KOLOT – קולות",
+ "title": "חבילות ומחירים | KOLOT קולות",
  "description": null,
+ "noindex": true,
  "layout": "packages",
  "sections": [
   {

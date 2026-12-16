@@ -65,7 +65,7 @@ export function VideoCarousel({ slides, lang, width }: { slides: Slide[]; lang: 
           <Swiper dir="rtl" modules={[Thumbs]} onSwiper={setThumbs} slidesPerView={Math.min(5, slides.length)} spaceBetween={10} watchSlidesProgress>
             {slides.map((s, k) => (
               <SwiperSlide key={s.id + k}>
-                <img src={thumbFor(s)} alt="" loading="lazy" />
+                <img src={thumbFor(s)} alt={`${lang === "he" ? "קליפ" : "Clip"} ${k + 1}`} loading="lazy" />
               </SwiperSlide>
             ))}
           </Swiper>

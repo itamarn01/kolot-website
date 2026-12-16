@@ -226,7 +226,6 @@ export type WwCopy = {
   ctaText: string;
   ctaButton: string;
   /** JSON-LD description of the band */
-  schemaDesc: string;
 };
 
 export const WW_COPY: Record<WwLang, WwCopy> = {
@@ -319,7 +318,6 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
     ctaH2: "Book an Israeli Jewish wedding band for your date",
     ctaText: "Planning a wedding, bar or bat mitzvah abroad? Tell us where and when, and we’ll come back with a tailored proposal.",
     ctaButton: "Check availability",
-    schemaDesc: "Israeli live band and DJ for Jewish weddings, bar and bat mitzvahs and destination events worldwide.",
   },
   fr: {
     metaTitle: "Groupe de mariage juif israélien pour mariages à l’étranger | KOLOT",
@@ -412,7 +410,6 @@ export const WW_COPY: Record<WwLang, WwCopy> = {
     ctaH2: "Réservez un groupe de mariage juif israélien pour votre date",
     ctaText: "Un mariage, une bar ou bat mitsva à l’étranger ? Dites-nous où et quand : nous revenons vers vous avec une proposition sur mesure.",
     ctaButton: "Disponibilités",
-    schemaDesc: "Groupe live israélien et DJ pour mariages juifs, bar et bat mitsva et événements à l’étranger, partout dans le monde.",
   },
 };
 

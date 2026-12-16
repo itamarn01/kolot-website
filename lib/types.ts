@@ -62,6 +62,8 @@ export type Page = {
   alt: string;
   title: string;
   description: string | null;
+  /** Kept out of search results and the sitemap (e.g. price lists sent to clients). */
+  noindex?: boolean;
   layout: "default" | "packages";
   sections: Section[];
 };

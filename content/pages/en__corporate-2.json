@@ -3,8 +3,8 @@
  "route": "/en/corporate-2/",
  "lang": "en",
  "alt": "/corporate/",
- "title": "corporate – KOLOT – קולות",
- "description": null,
+ "title": "Corporate Event Band in Israel – Live Party Band | KOLOT",
+ "description": "A live party band for corporate events, conferences and company parties in Israel: a repertoire tailored to your crowd, and a DJ to keep the night going.",
  "layout": "default",
  "sections": [
   {
@@ -19,7 +19,7 @@
    "type": "banner",
    "variant": "lines",
    "color": "cyan",
-   "title": "corporate Party Band",
+   "title": "Corporate Party Band",
    "anchor": null
   },
   {

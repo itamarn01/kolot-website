@@ -21,6 +21,12 @@ import "./home.css";
 
 const M = "/media/home";
 
+/** The hero logo is the page's h1, so its alt text is the page heading. */
+const HERO_ALT: Record<Lang, string> = {
+  he: "KOLOT קולות – להקה לחתונה ולאירועים",
+  en: "KOLOT – Jewish wedding band & DJ in Israel",
+};
+
 function Eyebrow({ children, accent }: { children: React.ReactNode; accent?: boolean }) {
   return <p className={`kh-label ${accent ? "kh-accent" : "kh-muted"}`}>{children}</p>;
 }
@@ -72,7 +78,7 @@ export default async function HomePage({ lang }: { lang: Lang }) {
           <div className="kh-hero__overlay" aria-hidden />
           <div className="kh-hero__content">
             <h1 className="kh-hero__logo">
-              <img src={`${M}/logo-hero.webp`} alt="KOLOT – Turn it up." width={250} height={247} />
+              <img src={`${M}/logo-hero.webp`} alt={HERO_ALT[lang]} width={250} height={247} />
             </h1>
             <p className="kh-label kh-hero__tag">
               <span className="kh-dot" aria-hidden />
@@ -234,7 +240,7 @@ export default async function HomePage({ lang }: { lang: Lang }) {
 
         {/* ----------------------------------------------------- worldwide */}
         <section className="kh-ww">
-          <img className="kh-ww__img" src={`${M}/worldwide.webp`} alt="" loading="lazy" />
+          <img className="kh-ww__img" src={`${M}/worldwide.webp`} alt={lang === "he" ? "נגני להקת קולות על הבמה" : "The KOLOT band on stage"} loading="lazy" />
           <div className="kh-ww__veil" aria-hidden />
           <div className="kh-wrap kh-ww__text" data-reveal="up">
             <p className="kh-label">{c.wwEyebrow}</p>

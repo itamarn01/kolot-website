@@ -5,7 +5,8 @@ import AccessibilityWidget from "./AccessibilityWidget";
 import RevealObserver from "./Reveal";
 import SourceTracker from "./SourceTracker";
 import LangHint from "./LangHint";
-import { SITE_URL, UI } from "@/lib/site";
+import { UI } from "@/lib/site";
+import { BAND_SCHEMA } from "@/lib/schema";
 import type { UiLang } from "@/lib/types";
 
 const HTML_LANG: Record<UiLang, string> = { he: "he-IL", en: "en-US", fr: "fr-FR" };
@@ -29,21 +30,7 @@ export default function RootShell({ lang, children }: { lang: UiLang; children: 
         <LangHint lang={lang} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "MusicGroup",
-              "@id": `${SITE_URL}/#band`,
-              name: "KOLOT",
-              alternateName: "קולות",
-              url: `${SITE_URL}/`,
-              logo: `${SITE_URL}/media/kolot-logo-03.svg`,
-              email: "kolotmusic@gmail.com",
-              telephone: "+972555081080",
-              genre: ["Wedding band", "Hasidic", "Israeli", "Pop"],
-              sameAs: ["https://www.facebook.com/kolotband", "https://www.instagram.com/kolotband/", "https://www.youtube.com/user/kolotMusic"],
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(BAND_SCHEMA).replace(/</g, "\\u003c") }}
         />
       </body>
     </html>

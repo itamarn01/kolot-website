@@ -14,9 +14,11 @@ const isLatin = (s: string) => !/[֐-׿]/.test(s.replace(/<[^>]+>/g, ""));
 export default function Intro({ heading, headingAlign, columns, align, image, lang }: Props) {
   const headingLtr = heading ? lang === "en" || isLatin(heading) : false;
   const textDir = lang === "en" ? "ltr" : "rtl";
+  // An English tagline on a Hebrew page is decoration, not a section heading (same look, no heading)
+  const Tag = lang === "he" && headingLtr ? "p" : "h2";
   const H = (
     heading && (
-      <h2
+      <Tag
         className="head intro__heading"
         dir={headingLtr && lang === "en" ? "ltr" : undefined}
         lang={headingLtr ? "en" : undefined}
