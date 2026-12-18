@@ -48,7 +48,7 @@ Hebrew URLs are served through rewrites in `next.config.ts` (Next.js can't prere
 
 ## Contact form (WhatsApp + email via Zooglot)
 
-The form is built into the site (`components/LeadForm.tsx`, fields/texts in `lib/lead.ts`): 4 short steps, Hebrew/English, saved as a draft in the browser until sent.
+The form is built into the site (`components/LeadForm.tsx`, fields/texts in `lib/lead.ts`): 4 short steps, Hebrew/English, saved as a draft in the browser until sent. The phone is the last step, so the lead is sent the moment the visitor gives it.
 
 On submit, `app/api/lead/route.ts` (server) sends the lead to **Zooglot** – `POST /api/webhooks/website-lead` (branch `feature/website-lead` of Zooglot-backend). Zooglot saves/updates the lead in the CRM, sends the visitor a WhatsApp confirmation from the band's linked number (if they kept the checkbox on), and emails the visitor + the band through Resend.
 
@@ -66,6 +66,15 @@ Vercel environment variables:
 | `MONDAY_API_TOKEN` | optional – also creates the lead on monday, board "מעקב זוגות" → group "Active Leads" (`lib/monday.ts` maps the fields to the board's columns) |
 
 Zooglot (Railway): optional `WEBSITE_LEAD_NOTIFY_EMAIL` (default kolotmusic@gmail.com). Emails are sent from Zooglot's existing `RESEND_FROM`, so its domain must be verified in Resend.
+
+## Form funnel (where visitors drop off)
+
+Both forms (the homepage / `/contact` section in `components/home/Funnel.tsx` and the footer form in `components/LeadForm.tsx`) report each step through `lib/funnel.ts`:
+`form_open`, `form_step` (step number, forward moves only), `form_error` (step + field), `whatsapp_click` (where), `lead_sent`, `lead_failed`, each with `form` (`homepage`, `contact_page`, `footer`, `worldwide`) and `lang`.
+
+They go to `app/api/funnel/route.ts`, which takes no field values, no cookie and no visitor id, so every visitor is counted, with or without cookie consent. Each event is a `[funnel]` line in the Vercel logs and, when `GA4_API_SECRET` is set on Vercel, is forwarded to GA4 (`G-403XPXSDKK`, or `GA4_MEASUREMENT_ID`) as `funnel_<event>`. Create the secret in GA4 → Admin → Data streams → the web stream → Measurement Protocol API secrets. Read the numbers in GA4 → Explore → Funnel exploration (steps: `funnel_form_open` → `funnel_form_step` step 2 → 3 → 4 → `funnel_lead_sent`), as event counts. To see `step`, `field`, `form` and `where` there, add them once as event-scoped custom dimensions (GA4 → Admin → Custom definitions).
+
+The same events are pushed to the dataLayer as `funnel_<event>` for GTM, which only loads after cookie consent.
 
 ## Before going live – fill in
 

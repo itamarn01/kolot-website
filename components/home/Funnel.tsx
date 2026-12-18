@@ -5,6 +5,7 @@ import PlaceInput from "@/components/PlaceInput";
 import { EMPTY_LEAD, FOLLOW_UP_COPY, HEAR_OPTIONS, RELATION_OPTIONS, followUp, isCelebration, toPayloadFields, validPhone, type LeadFields } from "@/lib/lead";
 import type { UiLang } from "@/lib/types";
 import { leadSource } from "@/lib/source";
+import { track, type FunnelForm } from "@/lib/funnel";
 import { WHATSAPP } from "./copy";
 import "@/components/lead-form.css";
 
@@ -253,6 +254,9 @@ export default function AvailabilitySection({
   const rootRef = useRef<HTMLDivElement>(null);
 
   const set = <K extends keyof LeadFields>(k: K, v: LeadFields[K]) => setF((p) => ({ ...p, [k]: v }));
+  const form: FunnelForm = startOpen ? "contact_page" : "homepage";
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
 
   // saving starts only after the saved progress was read back: the first render (empty form) must not overwrite it
   const [ready, setReady] = useState(false);
@@ -311,6 +315,14 @@ export default function AvailabilitySection({
     (q ?? headRef.current)?.focus({ preventScroll: true });
   }, [phase, step]);
 
+  // On /contact the form is open from the start, so landing there counts as opening it.
+  const openCounted = useRef(false);
+  useEffect(() => {
+    if (!startOpen || openCounted.current) return;
+    openCounted.current = true;
+    track("form_open", { form, lang });
+  }, [startOpen, form, lang]);
+
   // Rotate the "sending" messages.
   useEffect(() => {
     if (phase !== "sending") return;
@@ -321,16 +333,39 @@ export default function AvailabilitySection({
   const start = () => {
     userMoved.current = true;
     startedAt.current = Date.now();
+    track("form_open", { form, lang });
     setPhase("form");
     setStep(0);
     rootRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
+
+  // The header / hero "check availability" buttons and any #contact link open the form itself,
+  // so the visitor doesn't land on the intro and need a second click.
+  useEffect(() => {
+    if (startOpen) return;
+    const openFromLink = () => {
+      if (phaseRef.current === "intro") start();
+    };
+    const onHash = () => {
+      if (window.location.hash === "#contact") openFromLink();
+    };
+    window.addEventListener("kolot:open-form", openFromLink);
+    window.addEventListener("hashchange", onHash);
+    // arrived from another page through /#contact
+    if (window.location.hash === "#contact") requestAnimationFrame(openFromLink);
+    return () => {
+      window.removeEventListener("kolot:open-form", openFromLink);
+      window.removeEventListener("hashchange", onHash);
+    };
+  }, [startOpen]);
 
   const go = (to: number) => {
     userMoved.current = true;
     setErr(null);
     setDir(to > step ? 1 : -1);
     setStep(to);
+    // count forward moves only (step 1 is counted as form_open)
+    if (to > step) track("form_step", { form, lang, step: to + 1 });
   };
 
   const validate = (): string | null => {
@@ -344,6 +379,7 @@ export default function AvailabilitySection({
     const bad = validate();
     if (bad) {
       setErr(bad);
+      track("form_error", { form, lang, step: step + 1, field: step === 0 ? "name" : "phone" });
       rootRef.current?.querySelector<HTMLInputElement>(".kf-q input")?.focus();
       return;
     }
@@ -385,11 +421,13 @@ export default function AvailabilitySection({
       await minWait;
       if (!res.ok || !data.ok) throw new Error("failed");
       setPhase("done");
+      track("lead_sent", { form, lang });
       const w = window as unknown as { dataLayer?: unknown[] };
       w.dataLayer?.push({ event: "generate_lead", form: "homepage-funnel", lang });
     } catch {
       await minWait;
       setPhase("fail");
+      track("lead_failed", { form, lang });
     }
   }
 
@@ -415,7 +453,7 @@ export default function AvailabilitySection({
               {cta}
             </button>
             {whatsapp && (
-              <a className="kh-btn kh-btn--outline" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+              <a className="kh-btn kh-btn--outline" href={WHATSAPP} target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_click", { form, lang, where: "intro" })}>
                 {whatsapp}
               </a>
             )}
@@ -613,7 +651,7 @@ export default function AvailabilitySection({
             <button type="submit" className="kh-btn kh-btn--primary kf-next">
               {step === STEPS - 1 ? t.submit : t.next}
             </button>
-            <a className="kf-talk" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+            <a className="kf-talk" href={WHATSAPP} target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_click", { form, lang, step: step + 1, where: "form" })}>
               {t.talk}
             </a>
           </div>
@@ -634,7 +672,7 @@ export default function AvailabilitySection({
             {t.doneTitle(firstName)}
           </h3>
           <p className="kh-body-l kh-muted">{t.doneText}</p>
-          <a className="kh-btn kh-btn--outline" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+          <a className="kh-btn kh-btn--outline" href={WHATSAPP} target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_click", { form, lang, where: "done" })}>
             {t.doneWa}
           </a>
         </div>
@@ -647,7 +685,7 @@ export default function AvailabilitySection({
           </h3>
           <p className="kh-body-l kh-muted">{t.failText}</p>
           <div className="kh-cta__actions">
-            <a className="kh-btn kh-btn--primary" href={waLink()} target="_blank" rel="noopener noreferrer">
+            <a className="kh-btn kh-btn--primary" href={waLink()} target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_click", { form, lang, where: "fail" })}>
               {t.failCta}
             </a>
             <button type="button" className="kh-btn kh-btn--outline" onClick={() => ((userMoved.current = true), setPhase("form"))}>

@@ -166,7 +166,7 @@ export const FORM_COPY: Record<
     sub: "4 שאלות קצרות, פחות מדקה. נחזור אליכם עם הצעה וזמינות לתאריך.",
     trust: ["נחזור אליכם בהקדם", "ללא התחייבות", "מעל 1,500 אירועים"],
     stepOf: (a, b) => `שלב ${a} מתוך ${b}`,
-    steps: ["בואו נכיר", "פרטי האירוע", "איך נחזור אליכם?", "רק אם בא לכם לשתף"],
+    steps: ["בואו נכיר", "פרטי האירוע", "רק אם בא לכם לשתף", "איך נחזור אליכם?"],
     optional: "לא חובה",
     labels: {
       contact_name: "איך קוראים לך?",
@@ -231,7 +231,7 @@ export const FORM_COPY: Record<
     sub: "4 quick questions, less than a minute. We'll get back to you with a proposal and availability.",
     trust: ["We'll get back to you soon", "No commitment", "1,500+ events"],
     stepOf: (a, b) => `Step ${a} of ${b}`,
-    steps: ["Nice to meet you", "The event", "How do we reach you?", "Only if you feel like sharing"],
+    steps: ["Nice to meet you", "The event", "Only if you feel like sharing", "How do we reach you?"],
     optional: "optional",
     labels: {
       contact_name: "What's your name?",

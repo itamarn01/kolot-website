@@ -25,7 +25,7 @@ export function PlayRing({ size = 40 }: { size?: number }) {
 
 /* ------------------------------------------------- availability buttons */
 
-/** Header / hero CTAs: scroll down to the availability section (#contact), where the form opens. */
+/** Header / hero CTAs: scroll down to the availability section (#contact) and open the form there. */
 export function InquireButton({ children, className = "kh-btn kh-btn--primary", href = "#contact" }: { children: ReactNode; className?: string; href?: string }) {
   return (
     <a
@@ -37,6 +37,8 @@ export function InquireButton({ children, className = "kh-btn kh-btn--primary", 
         if (!form) return;
         e.preventDefault();
         form.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+        // open the form itself, not just its intro (components/home/Funnel.tsx listens)
+        window.dispatchEvent(new Event("kolot:open-form"));
       }}
     >
       {children}

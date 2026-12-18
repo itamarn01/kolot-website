@@ -19,6 +19,7 @@ import {
 } from "@/lib/lead";
 import { CONTACT } from "@/lib/site";
 import { leadSource } from "@/lib/source";
+import { track } from "@/lib/funnel";
 import type { Lang } from "@/lib/types";
 import PlaceInput from "./PlaceInput";
 import "./lead-form.css";
@@ -130,17 +131,29 @@ export default function LeadForm({ lang, worldwide = false }: { lang: Lang; worl
     return e;
   }, [f, t]);
 
-  const stepFields: Record<number, string[]> = { 0: ["contact_name"], 1: [], 2: ["phone1", "email"], 3: [] };
+  // The phone is the last step, so the lead is sent the moment the visitor gives it.
+  // (It used to be step 3 of 4, with an optional step after it: whoever left there was never sent.)
+  const stepFields: Record<number, string[]> = { 0: ["contact_name"], 1: [], 2: [], 3: ["phone1", "email"] };
+  const form = worldwide ? "worldwide" : "footer";
+  const opened = useRef(false);
+  const onOpen = () => {
+    if (opened.current) return;
+    opened.current = true;
+    track("form_open", { form, lang });
+  };
   const err = (k: string) => (touched[k] ? errors[k] : undefined);
 
   const go = (to: number) => {
     setDir(to > step ? "fwd" : "back");
     setStep(to);
+    // count forward moves only, so going back and forth doesn't inflate a step
+    if (to > step) track("form_step", { form, lang, step: to + 1 });
   };
 
   const next = () => {
     const bad = stepFields[step].filter((k) => errors[k]);
     if (bad.length) {
+      track("form_error", { form, lang, step: step + 1, field: bad[0] === "contact_name" ? "name" : bad[0] === "phone1" ? "phone" : "email" });
       setTouched((p) => ({ ...p, ...Object.fromEntries(bad.map((k) => [k, true])) }));
       formRef.current?.querySelector<HTMLElement>(`[name="${bad[0]}"]`)?.focus();
       return;
@@ -178,7 +191,7 @@ export default function LeadForm({ lang, worldwide = false }: { lang: Lang; worl
     if (Object.keys(errors).length) {
       const firstBad = Object.keys(errors)[0];
       setTouched((p) => ({ ...p, [firstBad]: true }));
-      go(firstBad === "contact_name" ? 0 : 2);
+      go(firstBad === "contact_name" ? 0 : 3);
       return;
     }
     setStatus("sending");
@@ -200,6 +213,7 @@ export default function LeadForm({ lang, worldwide = false }: { lang: Lang; worl
       if (!res.ok || !data.ok) throw new Error(data.error || "failed");
       setWaSent(data.whatsapp === "sent");
       setStatus("done");
+      track("lead_sent", { form, lang });
       try {
         localStorage.removeItem(DRAFT_KEY);
       } catch {}
@@ -207,6 +221,7 @@ export default function LeadForm({ lang, worldwide = false }: { lang: Lang; worl
       w.dataLayer?.push({ event: "generate_lead", form: worldwide ? "worldwide" : "contact", lang });
     } catch {
       setStatus("fail");
+      track("lead_failed", { form, lang });
     }
   }
 
@@ -317,7 +332,7 @@ export default function LeadForm({ lang, worldwide = false }: { lang: Lang; worl
               </h3>
               <p className="lf-done-text">{waSent ? t.successWa : t.successNoWa}</p>
               <div className="lf-actions lf-actions--center">
-                <a className="lf-btn lf-btn--wa" href={`https://wa.me/${CONTACT.phoneHref.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer">
+                <a className="lf-btn lf-btn--wa" href={`https://wa.me/${CONTACT.phoneHref.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_click", { form, lang, where: "done" })}>
                   {t.successCta}
                 </a>
                 <button type="button" className="lf-link" onClick={reset}>
@@ -332,7 +347,7 @@ export default function LeadForm({ lang, worldwide = false }: { lang: Lang; worl
               </h3>
               <p className="lf-done-text">{t.failText}</p>
               <div className="lf-actions lf-actions--center">
-                <a className="lf-btn lf-btn--wa" href={fieldsForWa()} target="_blank" rel="noopener noreferrer">
+                <a className="lf-btn lf-btn--wa" href={fieldsForWa()} target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_click", { form, lang, where: "fail" })}>
                   {t.failCta}
                 </a>
                 <button type="button" className="lf-link" onClick={() => setStatus("idle")}>
@@ -341,7 +356,7 @@ export default function LeadForm({ lang, worldwide = false }: { lang: Lang; worl
               </div>
             </div>
           ) : (
-            <form ref={formRef} noValidate onSubmit={(e) => (e.preventDefault(), next())} onKeyDown={onKey}>
+            <form ref={formRef} noValidate onSubmit={(e) => (e.preventDefault(), next())} onKeyDown={onKey} onFocus={onOpen}>
               <div className="lf-head">
                 <span className="lf-stepof">{t.stepOf(step + 1, STEPS)}</span>
                 <h3 ref={headRef} tabIndex={-1} className="lf-title">
@@ -401,21 +416,6 @@ export default function LeadForm({ lang, worldwide = false }: { lang: Lang; worl
                 )}
                 {step === 2 && (
                   <>
-                    {field("phone1", { type: "tel", autoComplete: "tel", inputMode: "tel", dirLtr: true })}
-                    {field("email", { type: "email", autoComplete: "email", inputMode: "email", optional: true, dirLtr: true })}
-                    <label className="lf-check-line">
-                      <input type="checkbox" checked={f.whatsapp_consent} onChange={(e) => set("whatsapp_consent", e.target.checked)} />
-                      <span className="lf-box" aria-hidden>
-                        <svg viewBox="0 0 24 24">
-                          <path d="M5 12.5l4.2 4.2L19 7" />
-                        </svg>
-                      </span>
-                      <span>{t.labels.whatsapp_consent}</span>
-                    </label>
-                  </>
-                )}
-                {step === 3 && (
-                  <>
                     <Chips name="hear_about_us" legend={t.labels.hear_about_us} options={HEAR_OPTIONS} value={f.hear_about_us} lang={lang} onPick={(v) => set("hear_about_us", v)} />
                     {f.hear_about_us === "ניגנתם אצל חברים" && <div className="lf-reveal">{field("friends", { optional: true })}</div>}
                     {f.hear_about_us === "המלצה" && <div className="lf-reveal">{field("referrer", { optional: true })}</div>}
@@ -436,6 +436,21 @@ export default function LeadForm({ lang, worldwide = false }: { lang: Lang; worl
                         onChange={(e) => set("notes", e.target.value)}
                       />
                     </div>
+                  </>
+                )}
+                {step === 3 && (
+                  <>
+                    {field("phone1", { type: "tel", autoComplete: "tel", inputMode: "tel", dirLtr: true })}
+                    {field("email", { type: "email", autoComplete: "email", inputMode: "email", optional: true, dirLtr: true })}
+                    <label className="lf-check-line">
+                      <input type="checkbox" checked={f.whatsapp_consent} onChange={(e) => set("whatsapp_consent", e.target.checked)} />
+                      <span className="lf-box" aria-hidden>
+                        <svg viewBox="0 0 24 24">
+                          <path d="M5 12.5l4.2 4.2L19 7" />
+                        </svg>
+                      </span>
+                      <span>{t.labels.whatsapp_consent}</span>
+                    </label>
                   </>
                 )}
               </div>
