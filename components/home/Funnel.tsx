@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type SyntheticEvent } from "react";
 import PlaceInput from "@/components/PlaceInput";
 import { EMPTY_LEAD, FOLLOW_UP_COPY, HEAR_OPTIONS, RELATION_OPTIONS, followUp, isCelebration, toPayloadFields, validPhone, type LeadFields } from "@/lib/lead";
 import type { UiLang } from "@/lib/types";
@@ -315,13 +315,18 @@ export default function AvailabilitySection({
     (q ?? headRef.current)?.focus({ preventScroll: true });
   }, [phase, step]);
 
-  // On /contact the form is open from the start, so landing there counts as opening it.
+  // On /contact the form is open from the start, so "open" is counted once, on the visitor's first touch of it
+  // (as in LeadForm). On the homepage start() counts it.
   const openCounted = useRef(false);
-  useEffect(() => {
+  const countOpen = () => {
     if (!startOpen || openCounted.current) return;
     openCounted.current = true;
     track("form_open", { form, lang });
-  }, [startOpen, form, lang]);
+  };
+  // focus alone is not enough: Safari doesn't focus a button when it is clicked
+  const onTouch = (e: SyntheticEvent) => {
+    if ((e.target as Element).closest("input, textarea, select, button, label")) countOpen();
+  };
 
   // Rotate the "sending" messages.
   useEffect(() => {
@@ -360,6 +365,7 @@ export default function AvailabilitySection({
   }, [startOpen]);
 
   const go = (to: number) => {
+    countOpen();
     userMoved.current = true;
     setErr(null);
     setDir(to > step ? 1 : -1);
@@ -376,6 +382,7 @@ export default function AvailabilitySection({
 
   const onNext = (e?: FormEvent) => {
     e?.preventDefault();
+    countOpen();
     const bad = validate();
     if (bad) {
       setErr(bad);
@@ -504,7 +511,7 @@ export default function AvailabilitySection({
             <input ref={honeypot} type="text" name="company" tabIndex={-1} autoComplete="off" />
           </div>
 
-          <div key={step} className={`kf-q kf-q--${dir > 0 ? "fwd" : "back"}`}>
+          <div key={step} className={`kf-q kf-q--${dir > 0 ? "fwd" : "back"}`} onFocusCapture={onTouch} onClickCapture={onTouch} onChangeCapture={onTouch}>
             <p className="kh-label kh-muted">{t.eyebrows[step]}</p>
             <h3 ref={headRef} tabIndex={-1} className="kh-display-l kf-title">
               {t.q[step]}
