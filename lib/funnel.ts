@@ -14,14 +14,15 @@ export type FunnelEvent = "form_open" | "form_step" | "form_error" | "whatsapp_c
 export type FunnelForm = "homepage" | "contact_page" | "footer" | "worldwide";
 
 export type FunnelParams = {
-  form: FunnelForm;
+  /** missing only for the floating WhatsApp button, which belongs to no form */
+  form?: FunnelForm;
   lang: string;
   /** 1-based step number */
   step?: number;
   /** the field that blocked the step (form_error) */
   field?: "name" | "phone" | "email";
   /** where the WhatsApp link was (whatsapp_click) */
-  where?: "intro" | "form" | "done" | "fail";
+  where?: "intro" | "form" | "done" | "fail" | "float";
 };
 
 export function track(event: FunnelEvent, p: FunnelParams) {

@@ -14,7 +14,8 @@ export const dynamic = "force-dynamic";
  *   GA4_API_SECRET           GA4 → Admin → Data streams → (the web stream) → Measurement Protocol API secrets
  *   GA4_MEASUREMENT_ID       optional, default G-403XPXSDKK (the property GTM already uses)
  * In GA4 the events arrive as funnel_form_open, funnel_form_step (step), funnel_form_error (step, field),
- * funnel_whatsapp_click (where), funnel_lead_sent, funnel_lead_failed – each with form and lang.
+ * funnel_whatsapp_click (where), funnel_lead_sent, funnel_lead_failed – each with form and lang
+ * (the floating WhatsApp button, where = float, belongs to no form and has none).
  * All of them come from one fixed pseudo-user, so they don't add fake visitors to the site's user counts:
  * read them as event counts (Explore → Funnel exploration, or Reports → Events).
  */
@@ -23,7 +24,7 @@ const EVENTS = new Set(["form_open", "form_step", "form_error", "whatsapp_click"
 const FORMS = new Set(["homepage", "contact_page", "footer", "worldwide"]);
 const LANGS = new Set(["he", "en", "fr"]);
 const FIELDS = new Set(["name", "phone", "email"]);
-const WHERE = new Set(["intro", "form", "done", "fail"]);
+const WHERE = new Set(["intro", "form", "done", "fail", "float"]);
 const GA4_DEFAULT = "G-403XPXSDKK";
 
 // best-effort per-instance limit: 60 events / minute / IP (the IP is only held in memory for this)
@@ -51,14 +52,16 @@ export async function POST(req: Request) {
 
   const event = pick(EVENTS, body.event);
   const form = pick(FORMS, body.form);
-  if (!event || !form) return new NextResponse(null, { status: 204 });
+  const where = pick(WHERE, body.where);
+  const floating = event === "whatsapp_click" && where === "float";
+  if (!event || (!form && !floating)) return new NextResponse(null, { status: 204 });
 
-  const params: Record<string, string | number> = { form, lang: pick(LANGS, body.lang) || "he" };
+  const params: Record<string, string | number> = { lang: pick(LANGS, body.lang) || "he" };
+  if (form) params.form = form;
   const step = Number(body.step);
   if (Number.isInteger(step) && step >= 1 && step <= 10) params.step = step;
   const field = pick(FIELDS, body.field);
   if (field) params.field = field;
-  const where = pick(WHERE, body.where);
   if (where) params.where = where;
   const page = String(body.page || "").replace(/[?#].*$/, "").slice(0, 100);
   if (page.startsWith("/")) params.page = page;
