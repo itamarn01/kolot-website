@@ -78,7 +78,17 @@ function readSaved(): string {
   }
 }
 
-/** What the forms send with the lead. */
+/** True when this very page load came from a tagged link, or straight from Instagram / Facebook. */
+export function isLanding(): boolean {
+  try {
+    const p = new URLSearchParams(location.search);
+    return !!(normalizeSource(p.get("src") || p.get("utm_source") || "") || fromReferrer(document.referrer));
+  } catch {
+    return false;
+  }
+}
+
+/** What the forms send with the lead, and the anonymous counts with each event (lib/funnel.ts). */
 export function leadSource(): string {
   try {
     const p = new URLSearchParams(location.search);

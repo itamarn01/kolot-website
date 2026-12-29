@@ -147,7 +147,7 @@ export const LEGAL_PAGES: Record<LegalKey, Record<Lang, { title: string; body: R
               שנצפו, סוג מכשיר ומיקום משוער).
             </li>
             <li>
-              <strong>ספירה אנונימית</strong> – אנחנו סופרים כניסות לעמודים, שלבים בטופס, לחיצות על פרטי הקשר והפעלות סרטונים. הספירה נעשית לכל
+              <strong>ספירה אנונימית</strong> – אנחנו סופרים כניסות לעמודים, שלבים בטופס, לחיצות על פרטי הקשר והפעלות סרטונים, ומאיזו רשת או קישור הגעתם (למשל אינסטגרם). הספירה נעשית לכל
               הגולשים, בלי עוגיות, בלי מזהה אישי ובלי התוכן שכתבתם, והמספרים נשמרים ב-Google Analytics.
             </li>
             <li>
@@ -222,7 +222,7 @@ export const LEGAL_PAGES: Record<LegalKey, Record<Lang, { title: string; body: R
               viewed, device type, approximate location).
             </li>
             <li>
-              <strong>Anonymous counts</strong> – we count page loads, form steps, clicks on our contact details and video plays. This covers every visitor,
+              <strong>Anonymous counts</strong> – we count page loads, form steps, clicks on our contact details and video plays, and which network or link you came from (e.g. Instagram). This covers every visitor,
               with no cookies, no personal identifier and none of what you typed, and the totals are kept in Google Analytics.
             </li>
             <li>
@@ -314,7 +314,7 @@ export const LEGAL_PAGES: Record<LegalKey, Record<Lang, { title: string; body: R
                 <td>kolot_src</td>
                 <td>קולות (אחסון מקומי)</td>
                 <td>הכרחית</td>
-                <td>מאיפה הגעתם לאתר (למשל מאינסטגרם), כדי לצרף את המקור לפנייה</td>
+                <td>מאיפה הגעתם לאתר (למשל מאינסטגרם), כדי לצרף את המקור לפנייה ולספירה האנונימית</td>
                 <td>30 יום</td>
               </tr>
               <tr>
@@ -407,7 +407,7 @@ export const LEGAL_PAGES: Record<LegalKey, Record<Lang, { title: string; body: R
                 <td>kolot_src</td>
                 <td>KOLOT (local storage)</td>
                 <td>Necessary</td>
-                <td>Where you came from (e.g. Instagram), attached to your enquiry</td>
+                <td>Where you came from (e.g. Instagram), attached to your enquiry and to the anonymous counts</td>
                 <td>30 days</td>
               </tr>
               <tr>
