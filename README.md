@@ -74,9 +74,15 @@ Both forms (the homepage / `/contact` section in `components/home/Funnel.tsx` an
 
 When `form_open` is sent: on the homepage, when the form opens (the button or a `#contact` link). On `/contact` and in the footer form, which are visible from the start, once per page load, on the visitor's first interaction (focusing a field, typing or picking an option), so just landing on the page is not counted.
 
-`whatsapp_click` has `where`: `intro`, `form`, `done`, `fail` (links inside a form section) or `float` (the round button in the corner, on every page; it has no `form`, use `page` to see where it was clicked).
+Outside the forms (no `form`, except for the links in a form section):
 
-They go to `app/api/funnel/route.ts`, which takes no field values, no cookie and no visitor id, so every visitor is counted, with or without cookie consent. Each event is a `[funnel]` line in the Vercel logs and, when `GA4_API_SECRET` is set on Vercel, is forwarded to GA4 (`G-403XPXSDKK`, or `GA4_MEASUREMENT_ID`) as `funnel_<event>`. Create the secret in GA4 → Admin → Data streams → the web stream → Measurement Protocol API secrets. Read the numbers in GA4 → Explore → Funnel exploration (steps: `funnel_form_open` → `funnel_form_step` step 2 → 3 → 4 → `funnel_lead_sent`), as event counts. To see `step`, `field`, `form` and `where` there, add them once as event-scoped custom dimensions (GA4 → Admin → Custom definitions).
+* `page_view`: every page load, for everyone – the base for "how many of the visitors opened the form". Page loads, not people.
+* `whatsapp_click`, `email_click`, `phone_click`, with `where`: `intro`, `form`, `done`, `fail`, `contacts` (links inside a form section), `float` (the round WhatsApp button) or `footer`.
+* `video_play`, with `where`: `hero` (the full-screen showreel), `showreel` (the player under "See us live") or `clip` (any other video).
+
+Visits by known bots are not counted.
+
+They go to `app/api/funnel/route.ts`, which takes no field values, no cookie and no visitor id, so every visitor is counted, with or without cookie consent. Each event is a `[funnel]` line in the Vercel logs and, when `GA4_API_SECRET` is set on Vercel, is forwarded to GA4 (`G-403XPXSDKK`, or `GA4_MEASUREMENT_ID`) as `funnel_<event>`. Create the secret in GA4 → Admin → Data streams → the web stream → Measurement Protocol API secrets. Read the numbers in GA4 → Explore → Free form: rows `Event name` and `step`, value `Event count`, filter `Event name` begins with `funnel_`. A Funnel exploration doesn't work here: it counts users, and all these events come from one pseudo-user. To see `step`, `field`, `form`, `where` and `page` there, add them once as event-scoped custom dimensions (GA4 → Admin → Custom definitions).
 
 The same events are pushed to the dataLayer as `funnel_<event>` for GTM, which only loads after cookie consent.
 

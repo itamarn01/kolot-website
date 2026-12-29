@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { track } from "@/lib/funnel";
 
 /**
  * Lightbox player. Uses youtube-nocookie.com so nothing is set until the visitor presses play.
@@ -12,7 +13,10 @@ export default function YouTubeModal({ id, onClose, lang }: { id: string; onClos
   const closeRef = useRef<HTMLButtonElement>(null);
   const [mounted, setMounted] = useState(false);
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    setMounted(true);
+    track("video_play", { lang: document.documentElement.lang || "he", where: "clip" });
+  }, []);
 
   useEffect(() => {
     if (!mounted) return;

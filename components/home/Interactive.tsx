@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import YouTubeModal from "@/components/YouTubeModal";
+import { track } from "@/lib/funnel";
 import type { Lang, UiLang } from "@/lib/types";
 import type { InstaPost } from "@/lib/instagram";
 import { COPY, shellCopy, type Clip } from "./copy";
@@ -174,6 +175,7 @@ export function HeroVideo({ lang }: { lang: Lang }) {
       f.muted = false;
       window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
       setWatching(true);
+      track("video_play", { lang, where: "hero" });
       loop.current?.pause();
       f.play().catch(() => {
         // Browser refused sound: play muted rather than not at all.
@@ -183,7 +185,7 @@ export function HeroVideo({ lang }: { lang: Lang }) {
     };
     window.addEventListener(HERO_WATCH_EVENT, open);
     return () => window.removeEventListener(HERO_WATCH_EVENT, open);
-  }, []);
+  }, [lang]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -237,7 +239,12 @@ export function WatchButton({ label, lang }: { label: string; lang: Lang }) {
 /** The big 16:9 player under "See us live": a YouTube video (poster first; the embed loads only on play). */
 export function ShowreelPlayer({ lang, youtube, poster, tag }: { lang: Lang; youtube: string; poster: string; tag: string }) {
   const [playing, setPlaying] = useState(false);
-  const start = useCallback(() => setPlaying(true), []);
+  const counted = useRef(false);
+  const start = useCallback(() => {
+    setPlaying(true);
+    if (!counted.current) track("video_play", { lang, where: "showreel" });
+    counted.current = true;
+  }, [lang]);
   useEffect(() => {
     window.addEventListener(SHOWREEL_EVENT, start);
     return () => window.removeEventListener(SHOWREEL_EVENT, start);
@@ -387,6 +394,7 @@ function ClipCard({ clip, lang }: { clip: Clip; lang: Lang }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [yt, setYt] = useState<string | null>(null);
+  const counted = useRef(false); // pausing and resuming the same clip is one play
   const title = clip.title[lang];
   const inner = (
     <>
@@ -419,7 +427,11 @@ function ClipCard({ clip, lang }: { clip: Clip; lang: Lang }) {
   }
   if (clip.video) {
     return (
-      <button type="button" className="kh-clip" aria-label={`${COPY[lang].play}: ${title}`} onClick={() => ref.current?.play()}>
+      <button type="button" className="kh-clip" aria-label={`${COPY[lang].play}: ${title}`} onClick={() => {
+          ref.current?.play();
+          if (!counted.current) track("video_play", { lang, where: "clip" });
+          counted.current = true;
+        }}>
         {inner}
       </button>
     );
@@ -482,7 +494,14 @@ export function FullscreenWatch({ lang, label, src, poster }: { lang: Lang; labe
   }, [open, close]);
   return (
     <>
-      <button type="button" className="kh-btn kh-btn--watch" onClick={() => setOpen(true)}>
+      <button
+        type="button"
+        className="kh-btn kh-btn--watch"
+        onClick={() => {
+          setOpen(true);
+          track("video_play", { lang, where: "clip" });
+        }}
+      >
         <PlayRing />
         <span>{label}</span>
       </button>

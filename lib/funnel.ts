@@ -8,21 +8,21 @@
  *  2. the dataLayer, for GTM, which only exists after the visitor accepted statistics cookies.
  */
 
-export type FunnelEvent = "form_open" | "form_step" | "form_error" | "whatsapp_click" | "lead_sent" | "lead_failed";
+export type FunnelEvent = "form_open" | "form_step" | "form_error" | "whatsapp_click" | "email_click" | "phone_click" | "video_play" | "page_view" | "lead_sent" | "lead_failed";
 
 /** Which form: the homepage section, the /contact page, the footer form on inner pages, or the Worldwide pages. */
 export type FunnelForm = "homepage" | "contact_page" | "footer" | "worldwide";
 
 export type FunnelParams = {
-  /** missing only for the floating WhatsApp button, which belongs to no form */
+  /** always set for form_* and lead_*; missing for anything outside a form */
   form?: FunnelForm;
   lang: string;
   /** 1-based step number */
   step?: number;
   /** the field that blocked the step (form_error) */
   field?: "name" | "phone" | "email";
-  /** where the WhatsApp link was (whatsapp_click) */
-  where?: "intro" | "form" | "done" | "fail" | "float";
+  /** where the link was (whatsapp_click, email_click, phone_click) or which video (video_play) */
+  where?: "intro" | "form" | "done" | "fail" | "contacts" | "float" | "footer" | "hero" | "showreel" | "clip";
 };
 
 export function track(event: FunnelEvent, p: FunnelParams) {

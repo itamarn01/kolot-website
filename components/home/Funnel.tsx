@@ -467,8 +467,8 @@ export default function AvailabilitySection({
           </div>
           {contacts && (
             <p className="kf-intro__contacts kh-muted">
-              <a href={`mailto:${contacts.email}`}>{contacts.email}</a>
-              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+              <a href={`mailto:${contacts.email}`} onClick={() => track("email_click", { form, lang, where: "contacts" })}>{contacts.email}</a>
+              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_click", { form, lang, where: "contacts" })}>
                 WhatsApp <span dir="ltr">{contacts.whatsapp}</span>
               </a>
             </p>

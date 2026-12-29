@@ -14,17 +14,19 @@ export const dynamic = "force-dynamic";
  *   GA4_API_SECRET           GA4 → Admin → Data streams → (the web stream) → Measurement Protocol API secrets
  *   GA4_MEASUREMENT_ID       optional, default G-403XPXSDKK (the property GTM already uses)
  * In GA4 the events arrive as funnel_form_open, funnel_form_step (step), funnel_form_error (step, field),
- * funnel_whatsapp_click (where), funnel_lead_sent, funnel_lead_failed – each with form and lang
- * (the floating WhatsApp button, where = float, belongs to no form and has none).
+ * funnel_whatsapp_click / funnel_email_click / funnel_phone_click (where), funnel_video_play (where), funnel_page_view,
+ * funnel_lead_sent, funnel_lead_failed – each with lang and page, and with form when it belongs to one.
  * All of them come from one fixed pseudo-user, so they don't add fake visitors to the site's user counts:
- * read them as event counts (Explore → Funnel exploration, or Reports → Events).
+ * read them as event counts (Explore → Free form, or Reports → Events). Not in a Funnel exploration: that counts
+ * users, and here there is only one.
  */
 
-const EVENTS = new Set(["form_open", "form_step", "form_error", "whatsapp_click", "lead_sent", "lead_failed"]);
+const EVENTS = new Set(["form_open", "form_step", "form_error", "whatsapp_click", "email_click", "phone_click", "video_play", "page_view", "lead_sent", "lead_failed"]);
 const FORMS = new Set(["homepage", "contact_page", "footer", "worldwide"]);
 const LANGS = new Set(["he", "en", "fr"]);
 const FIELDS = new Set(["name", "phone", "email"]);
-const WHERE = new Set(["intro", "form", "done", "fail", "float"]);
+const WHERE = new Set(["intro", "form", "done", "fail", "contacts", "float", "footer", "hero", "showreel", "clip"]);
+const BOT = /bot|crawl|spider|headless|lighthouse|preview|facebookexternalhit/i;
 const GA4_DEFAULT = "G-403XPXSDKK";
 
 // best-effort per-instance limit: 60 events / minute / IP (the IP is only held in memory for this)
@@ -53,8 +55,8 @@ export async function POST(req: Request) {
   const event = pick(EVENTS, body.event);
   const form = pick(FORMS, body.form);
   const where = pick(WHERE, body.where);
-  const floating = event === "whatsapp_click" && where === "float";
-  if (!event || (!form && !floating)) return new NextResponse(null, { status: 204 });
+  // form_* and lead_* always belong to a form; page views, contact links and videos may not
+  if (!event || (!form && /^(form|lead)_/.test(event)) || BOT.test(req.headers.get("user-agent") || "")) return new NextResponse(null, { status: 204 });
 
   const params: Record<string, string | number> = { lang: pick(LANGS, body.lang) || "he" };
   if (form) params.form = form;

@@ -147,6 +147,10 @@ export const LEGAL_PAGES: Record<LegalKey, Record<Lang, { title: string; body: R
               שנצפו, סוג מכשיר ומיקום משוער).
             </li>
             <li>
+              <strong>ספירה אנונימית</strong> – אנחנו סופרים כניסות לעמודים, שלבים בטופס, לחיצות על פרטי הקשר והפעלות סרטונים. הספירה נעשית לכל
+              הגולשים, בלי עוגיות, בלי מזהה אישי ובלי התוכן שכתבתם, והמספרים נשמרים ב-Google Analytics.
+            </li>
+            <li>
               <strong>העדפות</strong> – בחירת העוגיות והגדרות הנגישות נשמרות בדפדפן שלכם בלבד.
             </li>
           </ul>
@@ -154,7 +158,7 @@ export const LEGAL_PAGES: Record<LegalKey, Record<Lang, { title: string; body: R
           <ul>
             <li>לחזור אליכם, להציע הצעת מחיר ולתאם את האירוע.</li>
             <li>לנהל את הפניות וקשרי הלקוחות שלנו.</li>
-            <li>לשפר את האתר ואת השירות (בהסכמה בלבד).</li>
+            <li>לשפר את האתר ואת השירות (בעזרת הספירה האנונימית, ובהסכמה גם בעזרת עוגיות סטטיסטיקה).</li>
             <li>לעמוד בדרישות החוק.</li>
           </ul>
           <p>לא נשלח לכם דיוור שיווקי ללא הסכמה מפורשת, בהתאם לסעיף 30א לחוק התקשורת (בזק ושידורים).</p>
@@ -165,7 +169,7 @@ export const LEGAL_PAGES: Record<LegalKey, Record<Lang, { title: string; body: R
               אישור בוואטסאפ ממספר הלהקה (אם אישרתם זאת בטופס) ומייל אישור.
             </li>
             <li>
-              <strong>Google</strong> – Tag Manager / Analytics, רק בהסכמה.
+              <strong>Google</strong> – Tag Manager / Analytics, רק בהסכמה; הספירה האנונימית נשלחת ל-Analytics גם בלעדיה.
             </li>
             <li>
               <strong>ספקי אחסון</strong> – האתר מאוחסן ב-Vercel.
@@ -218,6 +222,10 @@ export const LEGAL_PAGES: Record<LegalKey, Record<Lang, { title: string; body: R
               viewed, device type, approximate location).
             </li>
             <li>
+              <strong>Anonymous counts</strong> – we count page loads, form steps, clicks on our contact details and video plays. This covers every visitor,
+              with no cookies, no personal identifier and none of what you typed, and the totals are kept in Google Analytics.
+            </li>
+            <li>
               <strong>Preferences</strong> – your cookie choice and accessibility settings are stored in your own browser only.
             </li>
           </ul>
@@ -225,7 +233,7 @@ export const LEGAL_PAGES: Record<LegalKey, Record<Lang, { title: string; body: R
           <ul>
             <li>To get back to you, send a quote and plan your event.</li>
             <li>To manage enquiries and our customer relationships.</li>
-            <li>To improve the website and our service (with consent only).</li>
+            <li>To improve the website and our service (with the anonymous counts and, if you consent, statistics cookies).</li>
             <li>To comply with the law.</li>
           </ul>
           <p>We never send marketing messages without your explicit consent.</p>
@@ -236,7 +244,7 @@ export const LEGAL_PAGES: Record<LegalKey, Record<Lang, { title: string; body: R
               by cloud providers. They send you a WhatsApp confirmation from the band's number (if you agreed in the form) and a confirmation email.
             </li>
             <li>
-              <strong>Google</strong> – Tag Manager / Analytics, with consent only.
+              <strong>Google</strong> – Tag Manager / Analytics, with consent only; the anonymous counts go to Analytics without it.
             </li>
             <li>
               <strong>Hosting</strong> – the site is hosted on Vercel.

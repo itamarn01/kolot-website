@@ -1,5 +1,6 @@
 import Banner from "./sections/Banner";
 import LeadForm from "./LeadForm";
+import ContactLink from "./ContactLink";
 import { CookieSettingsButton } from "./consent";
 import { AtIcon, DoubleUp, FacebookIcon, InstagramIcon, PhoneIcon, YoutubeIcon } from "./icons";
 import { CONTACT, LEGAL_LINKS, UI } from "@/lib/site";
@@ -27,14 +28,14 @@ export default function SiteFooter({ lang, worldwide = false }: { lang: Lang; wo
           </a>
         </div>
         <div className="footer-bar__info">
-          <a className="footer-info" href={`mailto:${CONTACT.email}`}>
+          <ContactLink className="footer-info" href={`mailto:${CONTACT.email}`} lang={lang} where="footer">
             <AtIcon />
             <span>{CONTACT.email}</span>
-          </a>
-          <a className="footer-info" href={CONTACT.phoneHref}>
+          </ContactLink>
+          <ContactLink className="footer-info" href={CONTACT.phoneHref} lang={lang} where="footer">
             <PhoneIcon />
             <span>{CONTACT.phone}</span>
-          </a>
+          </ContactLink>
         </div>
         <img className="footer-bar__logo" src="/media/kolot-logo-08-1.png" alt="KOLOT" width={103} height={62} loading="lazy" />
       </footer>

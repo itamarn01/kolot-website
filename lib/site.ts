@@ -28,7 +28,7 @@ export const LEGAL = {
     he: { name: "נתנאל יוסף", phone: "054-3038000", phoneHref: "tel:+972543038000" },
     en: { name: "Netanel Yosef", phone: "+972 54-303-8000", phoneHref: "tel:+972543038000" },
   },
-  lastUpdated: "24/11/2026",
+  lastUpdated: "29/12/2026",
 };
 
 export type NavItem = { label: string; href: string; children?: NavItem[]; highlight?: boolean };
